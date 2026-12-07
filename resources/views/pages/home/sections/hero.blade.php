@@ -1,50 +1,99 @@
-<header class="relative w-full pt-28 md:pt-36 pb-20 md:pb-28 px-6 overflow-hidden bg-white">
-    <!-- Background Slideshow Images -->
-    <div class="absolute inset-0 z-0 overflow-hidden pointer-events-none select-none" aria-hidden="true">
-        <div id="hero-slideshow" class="relative w-full h-full">
-            <img src="{{ asset('img/portada/portada-1.webp') }}" alt=""
-                width="1920" height="1080" fetchpriority="high" decoding="async"
-                class="hero-slide opacity-100">
-            @foreach ([2, 3, 4] as $n)
-                <img data-src="{{ asset('img/portada/portada-' . $n . '.webp') }}" alt=""
-                    width="1920" height="1080" decoding="async"
-                    class="hero-slide opacity-0">
-            @endforeach
-        </div>
+@php
+    $slides = [
+        [
+            'image' => 'img/portada/portada-1.webp',
+            'title' => 'Encuentra socios, profesionales y proveedores verificados para ganar licitaciones',
+            'text'  => 'Conectamos constructoras, consultoras, profesionales titulados, inversionistas y proveedores en tres comunidades para el sector construcción en Perú.',
+        ],
+        // TODO: textos de ejemplo (basados en tu contenido actual). Cámbialos por los definitivos.
+        [
+            'image' => 'img/portada/portada-2.webp',
+            'title' => 'Tres comunidades, un solo ecosistema verificado',
+            'text'  => 'Constructoras, consultoras, profesionales titulados, inversionistas y proveedores conectados para el sector construcción en Perú.',
+        ],
+        [
+            'image' => 'img/portada/portada-3.webp',
+            'title' => 'Socios y proveedores en los que puedes confiar',
+            'text'  => 'Arma tu equipo para cada licitación con miembros verificados y reduce el riesgo en tus proyectos.',
+        ],
+        [
+            'image' => 'img/portada/portada-4.webp',
+            'title' => 'Oportunidades reales para crecer en construcción',
+            'text'  => 'Únete gratis a una red que ya está conectada con proyectos del sector en toda Latinoamérica.',
+        ],
+    ];
+@endphp
 
-        <!-- Translucent gradient overlay for high contrast, white dominance & readability -->
-        <div class="absolute inset-0 hero-overlay-light"></div>
+<section id="hero" class="hs relative w-full" aria-roledescription="carousel" aria-label="Portada">
+
+    <!-- Fondos: una imagen por slide (las transiciones se hacen sobre estos) -->
+    <div class="hs-bgs" aria-hidden="true">
+        @foreach ($slides as $slide)
+            <div class="hs-bgimg {{ $loop->first ? 'is-current' : '' }}">
+                @if ($loop->first)
+                    <img src="{{ asset($slide['image']) }}" alt="" width="1920" height="1080"
+                        fetchpriority="high" decoding="async">
+                @else
+                    <img data-src="{{ asset($slide['image']) }}" alt="" width="1920" height="1080" decoding="async">
+                @endif
+            </div>
+        @endforeach
     </div>
+    <div class="hs-fx" aria-hidden="true"></div>
 
-    <!-- Content on top of background -->
-    <div class="relative z-10 max-w-4xl mx-auto text-center">
-        <span class="inline-block px-4 py-1.5 rounded-full border border-construction/40 bg-white text-construction text-sm font-semibold mb-5 md:mb-6 font-sans">
-            Ecosistema verificado de la construcción en Latinoamérica
-        </span>
-        <h1 class="text-3xl sm:text-4xl md:text-5xl lg:text-6xl font-extrabold leading-[1.1] tracking-tight text-balance mb-5 md:mb-6 text-steel font-heading">
-            Encuentra socios, profesionales y proveedores verificados para ganar licitaciones
-        </h1>
-        <p class="text-base md:text-xl max-w-2xl mx-auto leading-relaxed mb-8 md:mb-10 text-carbon font-sans font-medium">
-            Conectamos constructoras, consultoras, profesionales titulados, inversionistas y proveedores en tres comunidades para el sector construcción en Perú.
-        </p>
-        <div class="flex flex-col sm:flex-row gap-3 justify-center mb-6">
-            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="xl">
-                Acceder gratis
-            </x-button>
-            <x-button href="https://chat.whatsapp.com/KNEJCZ3kjupHhvEIl6mK8z" target="_blank" rel="noopener noreferrer" variant="secondary" size="xl" class="bg-white/80 backdrop-blur-sm">
-                Explorar comunidades
-            </x-button>
-        </div>
-        <p class="text-xs md:text-sm text-carbon/75 font-sans font-medium">
-            <span class="font-stats font-bold text-construction text-base md:text-lg">US$55M+</span> en proyectos, <span class="font-stats font-bold text-construction text-base md:text-lg">2,500+</span> miembros verificados.
-        </p>
+    <!-- Capas de texto: una por slide -->
+    @foreach ($slides as $slide)
+        @php $tag = $loop->first ? 'h1' : 'h2'; @endphp
+        <div class="hs-slide {{ $loop->first ? 'is-active' : '' }}" @if (!$loop->first) aria-hidden="true" @endif>
+            <div class="hs-stage">
+                <div class="hs-group">
+                    <div class="hs-panel"></div>
+                    <div class="hs-panel hs-panel-2 {{ $loop->odd ? 'is-up' : 'is-down' }}"></div>
 
-        <!-- Slide Indicators -->
-            <div role="group" class="flex items-center justify-center gap-2 mt-8 z-10 pointer-events-auto" id="hero-slide-dots" aria-label="Controles del carrusel de portada">
-            <button type="button" class="hero-dot w-7 h-2 rounded-full bg-construction transition-all cursor-pointer" aria-label="Foto 1" aria-current="true" data-slide="0"></button>
-            <button type="button" class="hero-dot w-2 h-2 rounded-full bg-steel/30 hover:bg-construction/60 transition-all cursor-pointer" aria-label="Foto 2" data-slide="1"></button>
-            <button type="button" class="hero-dot w-2 h-2 rounded-full bg-steel/30 hover:bg-construction/60 transition-all cursor-pointer" aria-label="Foto 3" data-slide="2"></button>
-            <button type="button" class="hero-dot w-2 h-2 rounded-full bg-steel/30 hover:bg-construction/60 transition-all cursor-pointer" aria-label="Foto 4" data-slide="3"></button>
+                    <div class="hs-content">
+                        <div class="hs-badge">
+                            <span class="hs-clip"><span class="hs-mv">
+                                <span class="inline-block px-4 py-1.5 rounded-full border border-construction/40 bg-white text-construction font-semibold font-sans">
+                                    Ecosistema verificado de la construcción en Latinoamérica
+                                </span>
+                            </span></span>
+                        </div>
+
+                        <{{ $tag }} class="hs-title font-extrabold tracking-tight text-steel font-heading">
+                            <span class="hs-clip"><span class="hs-mv">{{ $slide['title'] }}</span></span>
+                        </{{ $tag }}>
+
+                        <p class="hs-sub text-carbon font-sans font-medium">
+                            <span class="hs-clip"><span class="hs-mv">{{ $slide['text'] }}</span></span>
+                        </p>
+
+                        <div class="hs-btns"><div class="hs-mv hs-btns-in">
+                            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="xl">
+                                Acceder gratis
+                            </x-button>
+                            <x-button href="https://chat.whatsapp.com/KNEJCZ3kjupHhvEIl6mK8z" target="_blank" rel="noopener noreferrer" variant="secondary" size="xl" class="bg-white/80 hover:!bg-steel">
+                                Explorar comunidades
+                            </x-button>
+                        </div></div>
+
+                        <p class="hs-stats text-carbon/75 font-sans font-medium">
+                            <span class="hs-clip"><span class="hs-mv">
+                                <span class="hs-stat-num font-stats font-bold text-construction">US$55M+</span> en proyectos,
+                                <span class="hs-stat-num font-stats font-bold text-construction">2,500+</span> miembros verificados.
+                            </span></span>
+                        </p>
+                    </div>
+                </div>
+            </div>
         </div>
+    @endforeach
+
+    <!-- Indicadores -->
+    <div role="group" id="hero-slide-dots" class="absolute inset-x-0 bottom-6 z-10 flex items-center justify-center gap-2 pointer-events-auto" aria-label="Controles del carrusel de portada">
+        @foreach ($slides as $slide)
+            <button type="button" data-slide="{{ $loop->index }}" aria-label="Foto {{ $loop->iteration }}"
+                aria-current="{{ $loop->first ? 'true' : 'false' }}"
+                class="hero-dot h-2 rounded-full transition-all cursor-pointer {{ $loop->first ? 'w-7 bg-construction' : 'w-2 bg-steel/30 hover:bg-construction/60' }}"></button>
+        @endforeach
     </div>
-</header>
+</section>

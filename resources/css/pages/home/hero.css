@@ -1,71 +1,127 @@
 /* ==========================================================================
-   SECTIONS / HERO.CSS
-   Estilos específicos de la portada (corresponde a sections/hero.blade.php)
+   SECTIONS / HERO.CSS — Slider de portada (corresponde a sections/hero.blade.php)
+   Prefijo .hs- = hero slider. Colores y tipografías vienen de tu @theme (Tailwind).
    ========================================================================== */
 
-/* Contenedor del carrusel de fondo de portada */
-#hero-slideshow {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
+/* ---------- Contenedor y fondos ---------- */
+.hs { 
+  --hs-panel-bg: rgba(255, 255, 255, 0.5);
+  --hs-panel-radius: 5px;
+  height: 100svh;
+  min-height: 560px; 
+  overflow: hidden; 
+  background: var(--color-carbon, #222629); 
+  contain: layout paint style; 
 }
-
-/* Transición cinemática suave para diapositivas de portada */
-.hero-slide {
+.hs-bgs, .hs-fx { position: absolute; inset: 0; z-index: 1; overflow: hidden; }
+.hs::before {
+  content: "";
   position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center;
-  transform: scale(1.04);
-  transition: opacity 1.2s cubic-bezier(0.4, 0, 0.2, 1), transform 8s ease-out;
+  inset: 0 0 auto 0;
+  height: 240px;
+  z-index: 3;
+  pointer-events: none;
+  background: linear-gradient(to bottom, rgba(255,255,255,.85) 0%, rgba(255,255,255,.45) 50%, rgba(255,255,255,0) 100%);
 }
+.hs-bgimg { position: absolute; inset: 0; overflow: hidden; visibility: hidden; }
+.hs-bgimg.is-current { visibility: visible; }
+.hs-bgimg img { width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform-origin: 50% 50%; }
+.hs-bgimg.is-kb-in  img { animation: hs-kbIn  9s linear both; }
+.hs-bgimg.is-kb-out img { animation: hs-kbOut 9s linear both; }
+.hs.is-offscreen * { animation-play-state: paused !important; }
+@keyframes hs-kbIn  { from { transform: scale(1); }    to { transform: scale(1.25); } }
+@keyframes hs-kbOut { from { transform: scale(1.25); } to { transform: scale(1); } }
 
-.hero-slide.opacity-100 {
-  opacity: 1;
-  transform: scale(1);
-  will-change: transform;
+/* Piezas de la transición (las crea el JS) */
+.hs-tile { position: absolute; overflow: hidden; }
+.hs-tile-in { position: absolute; background: var(--img) center / cover no-repeat; }
+
+/* ---------- Capas de texto ---------- */
+.hs-slide { position: absolute; inset: 0; z-index: 2; visibility: hidden; pointer-events: none; }
+.hs-slide.is-active, .hs-slide.is-leaving { visibility: visible; }
+.hs-slide.is-active { pointer-events: auto; }
+
+/* Escenario de diseño 1905x880 que se escala con el ancho (el JS aplica el scale en desktop) */
+.hs-stage { position: absolute; left: 0; top: 0; width: 1905px; height: 880px; transform-origin: 0 0;
+  display: flex; align-items: center; padding-left: 413px; }
+.hs-group { position: relative; width: 1000px; top: -50px; left: -80px; }
+.hs-panel { position: absolute; inset: 0; background: var(--hs-panel-bg); border-radius: var(--hs-panel-radius); }
+.hs-panel-2 { inset: auto; width: 80%; height: 75%; }
+.hs-panel-2.is-up   { left: 40%; top: 50%; }
+.hs-panel-2.is-down { left: 50%; top: 35%; }
+.hs-content { position: relative; z-index: 1; padding: 60px 64px; text-align: center; }
+
+/* Tamaños (el color y la fuente vienen de las clases Tailwind del blade) */
+.hs-badge { font-size: 20px; line-height: 28px; margin-bottom: 24px; }
+.hs-title { font-size: 54px; line-height: 64px; }
+.hs-sub   { font-size: 25px; line-height: 36px; margin-top: 24px; }
+.hs-btns  { margin-top: 36px; }
+.hs-btns-in { display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; }
+.hs-stats { font-size: 19px; line-height: 28px; margin-top: 28px; }
+.hs-stat-num { font-size: 28px; }
+
+/* ---------- Animaciones ---------- */
+.hs-clip, .hs-mv { display: block; }
+.hs-btns-in { display: flex; }
+
+/* Entrada */
+.is-active .hs-panel { animation: hs-panelIn 1s linear both; }
+.is-active .hs-badge .hs-clip, .is-active .hs-title .hs-clip { animation: hs-clipInX 1.5s cubic-bezier(.86,0,.07,1) both; }
+.is-active .hs-badge .hs-mv,   .is-active .hs-title .hs-mv   { animation: hs-fromLeft 1.5s cubic-bezier(.86,0,.07,1) both; }
+.is-active .hs-sub .hs-clip, .is-active .hs-stats .hs-clip { animation: hs-clipInY 2s cubic-bezier(.86,0,.07,1) .02s both; }
+.is-active .hs-sub .hs-mv,   .is-active .hs-stats .hs-mv   { animation: hs-fromBottom 2s cubic-bezier(.86,0,.07,1) .02s both; }
+.is-active .hs-btns .hs-mv { animation: hs-fromLeftBtn 1.3s cubic-bezier(.55,.085,.68,.53) .03s both, hs-fadeIn .4s linear .03s both; }
+
+/* Salida (los paneles se van con un fundido) */
+.is-leaving .hs-badge .hs-clip, .is-leaving .hs-title .hs-clip { animation: hs-clipOutX 1s cubic-bezier(.86,0,.07,1) both; }
+.is-leaving .hs-badge .hs-mv,   .is-leaving .hs-title .hs-mv   { animation: hs-toLeft 1s cubic-bezier(.86,0,.07,1) both; }
+.is-leaving .hs-sub .hs-clip, .is-leaving .hs-stats .hs-clip { animation: hs-clipOutY 1s cubic-bezier(.86,0,.07,1) both; }
+.is-leaving .hs-sub .hs-mv,   .is-leaving .hs-stats .hs-mv { animation: hs-toBottom 1s cubic-bezier(.86,0,.07,1) both; }
+.is-leaving .hs-panel { animation: hs-panelOut .6s ease both; }
+
+@keyframes hs-panelOut { to { opacity: 0; } }
+@keyframes hs-panelIn  { from { transform: translateX(-1500px); } to { transform: none; } }
+@keyframes hs-clipInX  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hs-clipOutX { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
+@keyframes hs-clipInY  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes hs-clipOutY { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(100% 0 0 0); } }
+@keyframes hs-fromLeft    { from { transform: translateX(-1100px); } to { transform: none; } }
+@keyframes hs-fromLeftBtn { from { transform: translateX(-700px); } to { transform: none; } }
+@keyframes hs-toLeft      { from { transform: none; } to { transform: translateX(-1100px); } }
+@keyframes hs-fromBottom  { from { transform: translateY(460px); } to { transform: none; } }
+@keyframes hs-toBottom    { from { transform: none; } to { transform: translateY(460px); } }
+
+/* Botones: visibles solo en la slide activa; al salir se desvanecen en el contenedor */
+@keyframes hs-fadeIn  { from { opacity: 0; } to { opacity: 1; } }
+
+.hs-slide .hs-btns { opacity: 0; visibility: hidden; pointer-events: none; }
+.hs-slide.is-active .hs-btns { opacity: 1; visibility: visible; pointer-events: auto; }
+.hs-slide.is-leaving .hs-btns { transition: opacity .2s ease, visibility 0s linear .2s; }
+
+/* El componente botón trae transition-all: se limita para que no retrase la visibilidad */
+.hs .hs-btns-in > * { transition-property: color, background-color, border-color, box-shadow; }
+
+/* ---------- Móvil / tablet ---------- */
+@media (max-width: 991px) {
+  .hs { height: 100svh; min-height: 650px; }
+  .hs-stage { width: 100%; height: 100%; transform: none !important; padding: 88px 4% 48px; }   /* 88px = espacio para el navbar fijo */
+  .hs-group { width: 100%; overflow: hidden; top: -10px; left: 0; }
+  .hs-panel-2 { display: none; }
+  .hs-content { padding: 26px 20px; }
+  .hs-badge { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
+  .hs-title { font-size: 26px; line-height: 32px; }
+  .hs-sub { font-size: 15px; line-height: 22px; margin-top: 14px; }
+  .hs-btns { margin-top: 22px; }
+  .hs-btns-in { flex-direction: column; align-items: center; }
+  .hs-stats { font-size: 13px; line-height: 20px; margin-top: 18px; }
+  .hs-stat-num { font-size: 17px; }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .hero-slide { transition: opacity 0.01s; transform: none; }
+  .hs * { animation-duration: .01s !important; animation-delay: 0s !important; }
 }
 
-.hero-slide.opacity-0 {
-  opacity: 0;
-}
-
-/* Indicadores de diapositivas de la portada (Dots) */
-.hero-dot {
-  cursor: pointer;
-  outline: none;
-  transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
-}
-
-.hero-dot:focus-visible {
-  outline: 2px solid var(--color-construction, #F47721);
-  outline-offset: 2px;
-}
-
-/* Capa de contraste y luminosidad para portadas con fondo fotográfico */
-.hero-overlay-light {
-  background: linear-gradient(
-    180deg,
-    rgba(255, 255, 255, 0.65) 0%,
-    rgba(255, 255, 255, 0.55) 40%,
-    rgba(255, 255, 255, 0.75) 100%
-  );
-}
-
-/* Área táctil más grande para los dots */
-.hero-dot { 
-  position: relative;
-}
-
-.hero-dot::after {
-  content: "";
-  position: absolute;
-  inset: -10px -4px;
-}
+/* ---------- Indicadores (dots) ---------- */
+.hero-dot { position: relative; outline: none; transition: all .3s cubic-bezier(.4, 0, .2, 1); }
+.hero-dot:focus-visible { outline: 2px solid var(--color-construction, #F47721); outline-offset: 2px; }
+.hero-dot::after { content: ""; position: absolute; inset: -10px -4px; }  /* área táctil más grande */

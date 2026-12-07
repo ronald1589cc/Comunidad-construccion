@@ -1,10 +1,10 @@
 <nav class="nav-fixed border-b border-transparent" aria-label="Navegación principal">
-    <div class="max-w-6xl mx-auto flex items-center justify-between px-4 py-3 gap-2 font-sans">
+    <div class="max-w-6xl lg:max-w-[1400px] mx-auto flex items-center justify-between px-4 lg:px-8 py-3 gap-2 lg:gap-10 font-sans">
         <a href="{{ route('home') }}" class="shrink-0 flex items-center">
-            <img class="nav-logo shrink-0" width="160" height="80" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/branding/logo.png') }}">
+            <img class="nav-logo shrink-0" width="160" height="80" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/branding/logo.webp') }}">
         </a>
         
-        <div class="hidden md:flex items-center gap-6 text-sm font-medium">
+        <div class="hidden min-[1080px]:flex items-center gap-6 lg:gap-8 text-base lg:text-[15px] font-medium">
             <div class="relative group">
                 <button class="text-steel hover:text-construction transition flex items-center gap-1 cursor-pointer font-medium" aria-haspopup="true" aria-expanded="false">
                     Comunidades 
@@ -29,17 +29,17 @@
             <a href="{{ request()->routeIs('home') ? '#contacto' : route('home') . '#contacto' }}" class="nav-link text-steel hover:text-construction transition">Contacto</a>
         </div>
 
-        <x-button id="mobile-menu-btn" variant="ghost" size="none" class="md:hidden p-2 text-steel hover:text-construction shrink-0" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
+        <x-button id="mobile-menu-btn" variant="ghost" size="none" class="min-[1080px]:hidden p-2 text-steel hover:text-construction shrink-0" aria-label="Abrir menú de navegación" aria-expanded="false" aria-controls="mobile-menu">
             <i data-lucide="menu" class="w-6 h-6"></i>
         </x-button>
 
-        <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="sm" class="hidden md:inline-flex md:px-5 md:text-sm shrink-0">
+        <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="sm" class="hidden min-[1080px]:inline-flex min-[1080px]:px-5 min-[1080px]:text-sm shrink-0">
             Acceder gratis
         </x-button>
     </div>
 
     <!-- Mobile Menu -->
-    <div id="mobile-menu" class="md:hidden hidden border-t border-concrete bg-white shadow-xl font-sans max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
+    <div id="mobile-menu" class="min-[1080px]:hidden hidden border-t border-concrete bg-white shadow-xl font-sans max-h-[calc(100dvh-4.5rem)] overflow-y-auto">
         <div class="px-4 py-4 space-y-3">
             
             <div class="relative">
@@ -65,10 +65,6 @@
             <a href="{{ request()->routeIs('home') ? '#seguridad' : route('home') . '#seguridad' }}" class="block w-full text-left text-sm text-steel hover:text-construction transition py-2">Seguridad</a>
             <a href="{{ request()->routeIs('home') ? '#faq' : route('home') . '#faq' }}" class="block w-full text-left text-sm text-steel hover:text-construction transition py-2">FAQ</a>
             <a href="{{ request()->routeIs('home') ? '#contacto' : route('home') . '#contacto' }}" class="block w-full text-left text-sm text-steel hover:text-construction transition py-2">Contacto</a>
-            
-            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" fullWidth size="sm" class="mt-4">
-                Acceder gratis
-            </x-button>
         </div>
     </div>
 </nav>

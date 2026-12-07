@@ -3,7 +3,7 @@
         <!-- Logo y Selector de Comunidad -->
         <div class="flex items-center gap-3">
             <a href="{{ route('home') }}" class="shrink-0 flex items-center" title="Comunidad de la Construcción AI">
-                <img class="nav-logo-sub shrink-0" width="130" height="60" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/branding/logo.png') }}">
+                <img class="nav-logo-sub shrink-0" width="130" height="60" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/branding/logo.webp') }}">
             </a>
 
             <div class="hidden sm:block h-7 w-px bg-concrete"></div>

@@ -21,6 +21,21 @@
   transition: background-color 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
 }
 
+/* Degradado blanco sutil sobre la foto de portada (como en el diseño del slider); se desvanece al scrollear */
+.nav-fixed::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background: linear-gradient(rgba(255, 255, 255, 0.7), rgba(255, 255, 255, 0));
+  transition: opacity 0.25s ease;
+}
+
+.nav-fixed.nav-scrolled::before {
+  opacity: 0;
+}
+
 .nav-fixed.nav-scrolled {
   background-color: #FFFFFF !important;
   border-bottom: 1px solid var(--color-concrete, #E9ECEF) !important;
@@ -34,21 +49,30 @@ section[id] {
 
 /* Logo que se compacta al hacer scroll */
 .nav-logo {
-  height: 3.5rem;
+  height: 2rem;
   width: auto;
   transition: height 0.25s ease;
 }
 
 .nav-fixed.nav-scrolled .nav-logo {
-  height: 3rem;
+  height: 2rem;
 }
 
 @media (min-width: 768px) {
   .nav-logo {
-    height: 5rem;
+    height: 2.35rem;
   }
   .nav-fixed.nav-scrolled .nav-logo {
-    height: 3.5rem;
+    height: 2.35rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .nav-logo {
+    height: 2.65rem;
+  }
+  .nav-fixed.nav-scrolled .nav-logo {
+    height: 2.65rem;
   }
 }
 
@@ -75,7 +99,7 @@ section[id] {
 
 /* Logo optimizado para navbars de subsecciones de comunidades */
 .nav-logo-sub {
-  height: 2.25rem;
+  height: 2rem;
   width: auto;
   transition: height 0.25s ease;
 }
@@ -86,7 +110,7 @@ section[id] {
 
 @media (min-width: 768px) {
   .nav-logo-sub {
-    height: 2.75rem;
+    height: 2.25rem;
   }
   .nav-fixed.nav-scrolled .nav-logo-sub {
     height: 2.25rem;

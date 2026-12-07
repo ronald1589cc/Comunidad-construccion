@@ -97,13 +97,36 @@ export function initNavbar() {
         });
     }, { passive: true });
 
+    // Cerrar menú móvil al hacer clic fuera de él
+    document.addEventListener('click', (e) => {
+        if (!mobileMenu || !mobileMenuBtn) return;
+        if (mobileMenu.classList.contains('hidden')) return;
+        if (!mobileMenu.contains(e.target) && !mobileMenuBtn.contains(e.target)) {
+            closeMobileMenu();
+        }
+    });
+
     // Cerrar con Escape y al pasar a escritorio
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeMobileMenu();
     });
-    window.matchMedia('(min-width: 768px)').addEventListener('change', (e) => {
+    window.matchMedia('(min-width: 1080px)').addEventListener('change', (e) => {
         if (e.matches) closeMobileMenu();
     });
+
+    // Logo: si ya estás en el inicio, sube suave sin recargar la página
+    const logoLink = document.querySelector('.nav-logo')?.closest('a');
+    if (logoLink) {
+        logoLink.addEventListener('click', (e) => {
+            const url = new URL(logoLink.href, window.location.origin);
+            if (url.pathname === window.location.pathname) {
+                e.preventDefault();
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.replaceState(null, '', url.pathname + url.search); // quita #hash si lo había
+                closeMobileMenu();
+            }
+        });
+    }
 
     handleNavbarScroll(); // Comprobar estado inicial
 }
