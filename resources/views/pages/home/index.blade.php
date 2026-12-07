@@ -23,12 +23,6 @@
     <!-- Ecosistema de Soluciones -->
     @include('pages.home.sections.ecosistema')
 
-    <!-- Inteligencia Artificial (En Desarrollo) -->
-    @include('pages.home.sections.ia')
-
-    <!-- Solicitar Acceso -->
-    @include('pages.home.sections.solicitar-acceso')
-
     <!-- Preguntas Frecuentes (FAQ) -->
     @include('pages.home.sections.faq')
 
@@ -38,8 +32,8 @@
     <!-- Legal y Privacidad -->
     @include('pages.home.sections.legal')
 
-    <!-- Llamada a la Acción Final -->
-    @include('pages.home.sections.cta-final')
+    <!-- Inteligencia Artificial, Solicitar Acceso y Llamada a la Acción Final -->
+    @include('pages.home.sections.ecosistema-digital')
 @endsection
 
 @section('footer')

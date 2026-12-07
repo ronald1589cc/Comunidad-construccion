@@ -21,12 +21,10 @@ import { initComunidades } from './pages/home/comunidades';
 import { initComoFunciona } from './pages/home/como-funciona';
 import { initSeguridad } from './pages/home/seguridad';
 import { initEcosistema } from './pages/home/ecosistema';
-import { initIA } from './pages/home/ia';
-import { initSolicitarAcceso } from './pages/home/solicitar-acceso';
 import { initFaq } from './pages/home/faq';
 import { initContacto } from './pages/home/contacto';
 import { initLegal } from './pages/home/legal';
-import { initCtaFinal } from './pages/home/cta-final';
+import { initCtaFinal } from './pages/home/ecosistema-digital';
 
 // 3. Páginas: Comunidades (resources/views/pages/comunidades/)
 import { initRutas } from './pages/comunidades/rutas';
@@ -87,8 +85,6 @@ document.addEventListener('DOMContentLoaded', () => {
     initComunidades();
     initSeguridad();
     initEcosistema();
-    initIA();
-    initSolicitarAcceso();
     initContacto();
     initLegal();
     initCtaFinal();

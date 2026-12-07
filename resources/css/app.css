@@ -14,12 +14,10 @@
 @import "./pages/home/como-funciona.css";
 @import "./pages/home/seguridad.css";
 @import "./pages/home/ecosistema.css";
-@import "./pages/home/ia.css";
-@import "./pages/home/solicitar-acceso.css";
 @import "./pages/home/faq.css";
 @import "./pages/home/contacto.css";
 @import "./pages/home/legal.css";
-@import "./pages/home/cta-final.css";
+@import "./pages/home/ecosistema-digital.css";
 
 /* Páginas: Comunidades (resources/views/pages/comunidades/) */
 @import "./pages/comunidades/rutas.css";
