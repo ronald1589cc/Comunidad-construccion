@@ -1,7 +1,7 @@
 <nav class="nav-fixed border-b border-transparent" aria-label="Navegación principal">
     <div class="max-w-6xl lg:max-w-[1400px] mx-auto flex items-center justify-between px-4 lg:px-8 py-3 gap-2 lg:gap-10 font-sans">
         <a href="{{ route('home') }}" class="shrink-0 flex items-center">
-            <img class="nav-logo shrink-0" width="160" height="80" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/branding/logo.webp') }}">
+            <img class="nav-logo shrink-0" width="160" height="80" loading="eager" fetchpriority="high" alt="Logo de Comunidad de la Construcción AI" src="{{ asset('img/logo.webp') }}">
         </a>
         
         <div class="hidden min-[1080px]:flex items-center gap-6 lg:gap-8 text-base lg:text-[15px] font-medium">

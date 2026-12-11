@@ -1,41 +1,218 @@
 /* ==========================================================================
    SECTIONS / COMUNIDADES.CSS
-   Ajustes propios de las fichas de Comunidades (ícono y botón).
-   Reutiliza las clases base de resultados.css (metric-card-interactive, etc.)
+   Fichas reversibles de Comunidades: frente (ícono, título, datos) y
+   reverso (texto y botón). Reutiliza las clases base de resultados.css
+   (metric-card-interactive, etc.)
    ========================================================================== */
 
-/* Ícono: en hover pasa a caja blanca con trazo azul marino */
-#comunidades .icon-box {
-  transition: background-color 0.35s ease, border-color 0.35s ease;
+#comunidades .com-card {
+  --accent: var(--color-construction);
+  --accent-soft: color-mix(in srgb, var(--color-construction) 15%, transparent);
 }
 
-#comunidades .metric-card-interactive:hover .icon-box {
-  background-color: #FFFFFF;
-  border-color: #FFFFFF;
+#comunidades .com-card {
+  perspective: 1200px;
+  display: grid;
 }
 
-#comunidades .metric-card-interactive:hover .icon-box svg {
-  color: var(--color-steel, #263D50);
+#comunidades .com-inner {
+  grid-area: 1 / 1;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.7s cubic-bezier(0.4, 0.2, 0.2, 1);
 }
 
-/* Botón: al hover de la ficha pasa a azul marino; al hover del botón se invierte */
-#comunidades .card-action a {
-  transition: background-color 0.3s ease, color 0.3s ease,
-              border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+#comunidades .com-face {
+  grid-area: 1 / 1;
+  -webkit-backface-visibility: hidden;
+  backface-visibility: hidden;
 }
 
-/* Hover de la ficha: botón azul marino con texto blanco */
-#comunidades .metric-card-interactive:hover .card-action a {
-  background-color: var(--color-steel, #263D50) !important;
-  border-color: var(--color-steel, #263D50) !important;
+#comunidades .com-front {
+  transform: rotateY(0deg);
+}
+
+#comunidades .com-back {
+  transform: rotateY(180deg);
+}
+
+#comunidades .com-inner,
+#comunidades .com-face {
+  pointer-events: none;
+}
+
+#comunidades .com-front a {
+  pointer-events: auto;
+}
+
+#comunidades .com-back .card-action {
+  pointer-events: none;
+}
+
+@media (hover: hover) {
+  #comunidades .com-card:hover .com-back .card-action {
+    pointer-events: auto;
+  }
+}
+
+#comunidades .com-card.is-flipped .com-back .card-action,
+#comunidades .com-card:has(.com-back a:focus-visible) .com-back .card-action {
+  pointer-events: auto;
+}
+
+#comunidades .com-inner {
+  will-change: transform;
+}
+
+#comunidades .com-face,
+#comunidades .com-face:hover {
+  background-color: #FFFFFF !important;
+  background-image: none !important;
+}
+
+#comunidades .com-face::before,
+#comunidades .com-face::after {
+  content: none !important;
+}
+
+/* Línea inferior creciente: frente y reverso */
+#comunidades .com-line {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 3px;
+  background-color: var(--accent);
+  border-bottom-left-radius: inherit;
+  border-bottom-right-radius: inherit;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.45s ease;
+  pointer-events: none;
+}
+
+#comunidades .com-card:hover .com-line,
+#comunidades .com-card.is-flipped .com-line {
+  transform: scaleX(1);
+}
+
+#comunidades .com-line {
+  transition: transform 0.5s ease;
+}
+
+#comunidades .com-card:hover .com-line,
+#comunidades .com-card.is-flipped .com-line {
+  transform: scaleX(1);
+  transition: transform 0.7s cubic-bezier(0, 0, 1, 1);
+}
+
+/* Imagen de fondo del reverso, con velo azul marino */
+#comunidades .com-bg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  border-radius: inherit;
+  background-color: var(--color-steel, #263D50);
+}
+
+#comunidades .com-bg img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+#comunidades .com-bg::after {
+  content: "" !important;
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    to top,
+    color-mix(in srgb, var(--color-steel, #263D50) 94%, transparent) 0%,
+    color-mix(in srgb, var(--color-steel, #263D50) 80%, transparent) 55%,
+    color-mix(in srgb, var(--color-steel, #263D50) 62%, transparent) 100%
+  );
+}
+
+/* Contenido del reverso por encima de la imagen */
+#comunidades .com-back > p,
+#comunidades .com-back > .card-action {
+  position: relative;
+  z-index: 1;
+}
+
+#comunidades .com-back > p {
   color: #FFFFFF !important;
 }
 
-/* Hover del propio botón: se invierte a blanco con texto azul marino */
-#comunidades .metric-card-interactive:hover .card-action a:hover {
-  background-color: #FFFFFF !important;
-  border-color: #FFFFFF !important;
+#comunidades .com-front h3 {
   color: var(--color-steel, #263D50) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -6px rgba(38, 61, 80, 0.45);
+}
+
+#comunidades .com-stat,
+#comunidades .com-stat * ,
+#comunidades .com-badge {
+  color: var(--accent) !important;
+}
+
+#comunidades .com-icon,
+#comunidades .com-icon svg {
+  color: var(--accent) !important;
+}
+
+#comunidades .com-back .blueprint-corner {
+  z-index: 1;
+}
+
+#comunidades .com-line {
+  z-index: 2;
+}
+
+@media (hover: hover) {
+  #comunidades .com-card:hover .com-inner {
+    transform: rotateY(180deg);
+  }
+}
+
+#comunidades .com-card.is-flipped .com-inner,
+#comunidades .com-card:has(.com-back a:focus-visible) .com-inner {
+  transform: rotateY(180deg);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #comunidades .com-inner {
+    transition: none;
+  }
+}
+
+/* ----------------------------------
+   Frente: ícono circular e insignia
+   ---------------------------------- */
+#comunidades .com-icon {
+  width: 4rem;
+  height: 4rem;
+  border-radius: 9999px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--accent-soft);
+  border: 1px solid transparent;
+  color: var(--accent);
+}
+
+#comunidades .com-stat {
+  color: var(--accent);
+}
+
+#comunidades .com-badge {
+  color: var(--accent);
+  border-color: var(--accent);
+  background-color: var(--accent-soft);
+}
+
+/* ----------------------------
+   Reverso: el botón (x-button)
+   ---------------------------- */
+#comunidades-grid {
+  scroll-margin-top: 6rem;
 }

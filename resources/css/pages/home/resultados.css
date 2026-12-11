@@ -13,7 +13,6 @@
   background-position: center center;
 }
 
-/* Fichas métricas y arquitectónicas: entrada deslizándose desde la izquierda */
 .slide-card-left {
   opacity: 0;
 }
@@ -28,17 +27,10 @@
   to   { opacity: 1; transform: translateX(0); }
 }
 
-/* Sin JS: mostrar las fichas igual */
 @media (scripting: none) {
   .slide-card-left { opacity: 1; }
 }
 
-/* Ficha arquitectónica idéntica a la imagen:
-   - Fondo blanco puro
-   - Borde fino azul marino
-   - Esquinas rectas de plano (sin redondeos)
-   - Transición fluida
-*/
 .metric-card-interactive {
   position: relative;
   background-color: #FFFFFF !important;
@@ -48,14 +40,12 @@
   box-sizing: border-box;
 }
 
-/* Al pasar el cursor: relleno naranja sólido y sombra arquitectónica */
 .metric-card-interactive:hover {
   background-color: var(--color-construction, #F47721) !important;
   border-color: var(--color-construction, #F47721) !important;
   box-shadow: 0 16px 36px -8px rgba(244, 119, 33, 0.28);
 }
 
-/* Indicador de esquina arquitectónica tipo plano (L-bracket) */
 .blueprint-corner {
   position: absolute;
   top: 10px;
@@ -72,7 +62,6 @@
   border-color: var(--color-steel, #263D50) !important;
 }
 
-/* Número 01-04: en reposo naranja, en hover se desplaza y pasa a azul marino */
 .metric-card-interactive .card-num {
   color: var(--color-construction, #F47721);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
@@ -84,7 +73,6 @@
   color: var(--color-steel, #263D50) !important;
 }
 
-/* En hover: todos los textos, títulos y cifras pasan a azul marino */
 .metric-card-interactive:hover h1,
 .metric-card-interactive:hover h2,
 .metric-card-interactive:hover h3,
@@ -95,7 +83,6 @@
   color: var(--color-steel, #263D50) !important;
 }
 
-/* Accesibilidad: si el usuario prefiere movimiento reducido */
 @media (prefers-reduced-motion: reduce) {
   .slide-card-left {
     opacity: 1 !important;
@@ -126,14 +113,12 @@
   transform: scaleX(1);
 }
 
-/* Cifra adaptable al ancho de la ficha (requiere @container en el li) */
 .metric-value {
   font-size: clamp(1.875rem, 15cqw, 3rem);
   line-height: 1;
   white-space: nowrap;
 }
 
-/* Imagen de la derecha: recorte diagonal tipo plano */
 #resultados .res-visual-wrap {
   position: relative;
   min-height: 17rem;
@@ -184,7 +169,6 @@
   50%      { transform: translateY(-6px); }
 }
 
-/* Fila de métricas */
 #resultados .res-stats {
   border-top: 2px solid rgba(38, 61, 80, 0.15);
 }
@@ -199,7 +183,6 @@
   }
 }
 
-/* Barra corta inferior: crece al pasar el mouse sobre la métrica */
 #resultados .res-bar {
   display: block;
   margin-top: auto;

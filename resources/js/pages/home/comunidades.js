@@ -1,8 +1,8 @@
 /**
  * ==========================================================================
  * SECTIONS / COMUNIDADES.JS
- * Entrada deslizante de las fichas y contadores animados de Comunidades
- * (corresponde a sections/comunidades.blade.php)
+ * Entrada deslizante de las fichas, giro táctil y contadores animados de
+ * Comunidades (corresponde a sections/comunidades.blade.php)
  * ==========================================================================
  */
 
@@ -26,12 +26,29 @@ function animateCount(el) {
     requestAnimationFrame(tick);
 }
 
+/**
+ * En pantallas sin hover (móvil/tablet) el giro se hace con un toque.
+ */
+function initFlip(cards) {
+    if (!window.matchMedia('(hover: none)').matches) return;
+
+    cards.forEach((card) => {
+        card.addEventListener('click', (e) => {
+            if (e.target.closest('.com-back .card-action a')) return;
+            e.preventDefault();
+            card.classList.toggle('is-flipped');
+        });
+    });
+}
+
 export function initComunidades() {
     const section = document.getElementById('comunidades');
     if (!section) return;
 
     const cards = section.querySelectorAll('.slide-card-left');
     if (!cards.length) return;
+
+    initFlip(cards);
 
     const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
