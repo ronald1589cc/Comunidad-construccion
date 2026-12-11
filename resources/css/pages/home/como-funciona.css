@@ -9,21 +9,6 @@
   color: #F47721;
 }
 
-/* Línea punteada que une los pasos (queda detrás de las fichas) */
-#como-funciona [data-pasos] {
-  position: relative;
-}
-
-#como-funciona [data-pasos]::before {
-  content: "";
-  position: absolute;
-  top: 24px;
-  bottom: 24px;
-  left: 41px; /* centro del cuadro numerado */
-  border-left: 1px dashed rgba(38, 61, 80, 0.3);
-  pointer-events: none;
-}
-
 /* Número: cuadrado naranja; en hover de la ficha pasa a azul marino */
 #como-funciona .step-num {
   transition: background-color 0.35s ease;
@@ -34,12 +19,46 @@
   color: #FFFFFF !important;
 }
 
-/* Ícono lateral: tenue en reposo, azul marino en hover */
-#como-funciona .step-icon {
+/* Flecha lateral: tenue en reposo, se desplaza y se oscurece en hover */
+#como-funciona .step-chevron {
   color: rgba(38, 61, 80, 0.35);
-  transition: color 0.3s ease;
+  transition: color 0.3s ease, transform 0.3s ease;
 }
 
-#como-funciona .metric-card-interactive:hover .step-icon {
+#como-funciona .metric-card-interactive:hover .step-chevron {
   color: var(--color-steel, #263D50);
+  transform: translateX(3px);
+}
+
+/* Número → ícono en hover (dentro del cuadro numerado) */
+#como-funciona .step-num {
+  position: relative;
+}
+
+#como-funciona .step-num-text {
+  transition: opacity 0.25s ease, transform 0.3s ease;
+}
+
+#como-funciona .step-num-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 20px;
+  height: 20px;
+  margin: -10px 0 0 -10px;
+  color: #FFFFFF;
+  opacity: 0;
+  transform: scale(0.5) rotate(-30deg);
+  transition: opacity 0.25s ease, transform 0.3s ease;
+  pointer-events: none;
+}
+
+#como-funciona .metric-card-interactive:hover .step-num-text {
+  opacity: 0;
+  transform: scale(0.5);
+}
+
+#como-funciona .metric-card-interactive:hover .step-num-icon {
+  opacity: 1;
+  transform: none;
 }
