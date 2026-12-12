@@ -121,13 +121,7 @@
 
 #resultados .res-visual-wrap {
   position: relative;
-  min-height: 17rem;
-}
-
-@media (min-width: 1024px) {
-  #resultados .res-visual-wrap {
-    min-height: 21rem;
-  }
+  aspect-ratio: 2.3 / 1;
 }
 
 #resultados .res-visual {
@@ -152,8 +146,8 @@
   right: 1rem;
   bottom: -1.25rem;
   z-index: 3;
-  width: 5rem;
-  height: 5rem;
+  width: 3.5rem;
+  height: 3.5rem;
   display: grid;
   place-items: center;
   background: #FFFFFF;
@@ -162,6 +156,13 @@
   border-radius: 10px;
   box-shadow: 0 14px 30px -12px rgba(38, 61, 80, 0.4);
   animation: res-float 4.5s ease-in-out infinite;
+}
+
+@media (min-width: 640px) {
+  #resultados .res-float {
+    width: 5rem;
+    height: 5rem;
+  }
 }
 
 @keyframes res-float {

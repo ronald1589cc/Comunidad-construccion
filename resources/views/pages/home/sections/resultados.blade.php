@@ -12,7 +12,7 @@
     <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
         <defs>
             <clipPath id="res-clip" clipPathUnits="objectBoundingBox">
-                <path d="M0.0000 0.1579 Q0.0000 0.1400 0.0105 0.1295 L0.1295 0.0105 Q0.1400 0.0000 0.1530 0.0000 L0.9870 0.0000 Q1.0000 0.0000 1.0000 0.0179 L1.0000 0.9821 Q1.0000 1.0000 0.9870 1.0000 L0.3930 1.0000 Q0.3800 1.0000 0.3800 0.9821 L0.3800 0.8179 Q0.3800 0.8000 0.3670 0.8000 L0.0130 0.8000 Q0.0000 0.8000 0.0000 0.7821 Z"/>
+                <path d="M0.0000 0.2083 Q0.0000 0.1833 0.0076 0.1656 L0.0715 0.0177 Q0.0791 0.0000 0.0899 0.0000 L0.9892 0.0000 Q1.0000 0.0000 1.0000 0.0250 L1.0000 0.9750 Q1.0000 1.0000 0.9892 1.0000 L0.3708 1.0000 Q0.3600 1.0000 0.3600 0.9750 L0.3600 0.7750 Q0.3600 0.7500 0.3492 0.7500 L0.0108 0.7500 Q0.0000 0.7500 0.0000 0.7250 Z"/>
             </clipPath>
         </defs>
     </svg>    
@@ -21,7 +21,7 @@
         <!-- Bloque superior: pastilla + título (izquierda) e imagen (derecha) -->
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
 
-            <div class="res-intro slide-card-left lg:col-span-7 text-center lg:text-left">
+            <div class="res-intro slide-card-left lg:col-span-6 text-center lg:text-left">
                 <!-- Pastilla Resultados -->
                 <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-6 shadow-2xs">
                     <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
@@ -38,7 +38,7 @@
                 </h2>
             </div>
 
-            <div class="res-visual-wrap slide-card-left lg:col-span-5">
+            <div class="res-visual-wrap slide-card-left lg:col-span-6">
                 <div class="res-visual">
                     <img src="{{ $foto }}" alt="Apretón de manos entre profesionales" class="res-visual-photo" loading="lazy">
                 </div>

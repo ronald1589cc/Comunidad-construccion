@@ -9,41 +9,63 @@
     ];
 @endphp
 <section id="seguridad" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="seguridad-title">
-    <div class="max-w-4xl mx-auto text-center">
-        <div class="mb-12 fade-up">
-            <span class="inline-flex items-center px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
-                Seguridad
-            </span>
-            <h2 id="seguridad-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-6 text-steel font-heading tracking-tight leading-tight max-w-3xl mx-auto">
-                Una comunidad abierta a oportunidades, pero cerrada a perfiles no identificados.
-            </h2>
-            <p class="text-sm max-w-2xl mx-auto text-carbon/80 font-sans leading-relaxed">
-                Revisamos la identidad y la relación profesional o empresarial de cada solicitante. Esta validación no representa una auditoría técnica, financiera, legal ni comercial. Cada miembro debe realizar su propia evaluación antes de establecer acuerdos.
-            </p>
+    <div class="max-w-6xl mx-auto relative z-10">
+        <div class="grid grid-cols-1 md:grid-cols-[1fr_1.6fr] items-center gap-10 mb-10">
+            <div class="security-visual fade-up order-2 md:order-1">
+                <svg viewBox="4 2 332 216" class="security-shield" role="img" aria-label="Seguridad de la comunidad">
+                    <defs>
+                        <clipPath id="seguridad-escudo">
+                            <path d="M53 8 H327 Q330 8 330 11 V169 Q330 172 327.88 174.12 L292.12 209.88 Q290 212 287 212 H13 Q10 212 10 209 V51 Q10 48 12.12 45.88 L47.88 10.12 Q50 8 53 8 Z"/>
+                        </clipPath>
+                    </defs>
+                    <image href="{{ asset('img/home/seguridad.webp') }}" x="10" y="8" width="320" height="204"
+                        preserveAspectRatio="xMidYMid slice" clip-path="url(#seguridad-escudo)"/>
+                    <path class="shield-border" d="M53 8 H327 Q330 8 330 11 V169 Q330 172 327.88 174.12 L292.12 209.88 Q290 212 287 212 H13 Q10 212 10 209 V51 Q10 48 12.12 45.88 L47.88 10.12 Q50 8 53 8 Z"/>
+                </svg>
+            </div>
+
+            <div class="text-left fade-up order-1 md:order-2">
+                <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
+                    <i data-lucide="lock" class="w-4 h-4" aria-hidden="true"></i>
+                    Seguridad
+                </span>
+                <h2 id="seguridad-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-6 text-steel font-heading tracking-tight leading-tight max-w-2xl">
+                    Una comunidad abierta a oportunidades, pero cerrada a <span class="text-construction">perfiles no identificados.</span>
+                </h2>
+                <p class="text-sm max-w-2xl text-carbon/80 font-sans leading-relaxed">
+                    Revisamos la identidad y la relación profesional o empresarial de cada solicitante. Esta validación no representa una auditoría técnica, financiera, legal ni comercial. Cada miembro debe realizar su propia evaluación antes de establecer acuerdos.
+                </p>
+            </div>
         </div>
 
         <!-- 6 pilares de seguridad -->
         <ul role="list" data-seguridad-grid
-            class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4 max-w-3xl mx-auto mb-12 list-none p-0 m-0">
+            class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0 m-0 mb-12">
             @foreach ($pilares as $p)
-                <li class="relative py-4 pl-4 pr-6 metric-card-interactive slide-card-left flex items-center gap-3 text-left">
+                <li class="relative py-3 pl-4 pr-6 metric-card-interactive slide-card-left flex items-center gap-3 text-left">
                     <span class="blueprint-corner" aria-hidden="true"></span>
-
-                    <div class="icon-box w-9 h-9 rounded-lg bg-construction/10 border border-construction/30 flex items-center justify-center shrink-0">
+                    <div class="icon-box w-10 h-10 rounded-full bg-construction/10 border border-construction/30 flex items-center justify-center shrink-0">
                         <i data-lucide="{{ $p['icon'] }}" class="w-5 h-5 text-construction" aria-hidden="true"></i>
                     </div>
-                    <span class="text-sm font-medium text-steel font-sans">
-                        {{ $p['text'] }}
-                    </span>
+                    <span class="text-sm font-medium text-steel font-sans max-w-52">{{ $p['text'] }}</span>
                 </li>
             @endforeach
         </ul>
 
-        <!-- Cita destacada -->
-        <blockquote class="security-quote max-w-2xl mx-auto p-6 md:p-8 text-left">
-            <p class="text-base md:text-lg font-semibold italic text-construction font-heading leading-relaxed">
+        <!-- Cita -->
+        <blockquote class="security-quote relative z-10 -mx-6 px-6 py-5 md:py-6 text-center">
+            <p class="w-full text-base md:text-lg lg:text-xl font-semibold text-steel font-heading leading-snug">
                 «Buscamos construir la red más grande, confiable, segura e innovadora de Latinoamérica.»
             </p>
+
+            <ul role="list" class="flex flex-wrap justify-center gap-3 mt-3 list-none p-0">
+                @foreach (['shield-check' => 'Confiable', 'lock' => 'Segura', 'lightbulb' => 'Innovadora'] as $icono => $palabra)
+                    <li class="inline-flex items-center gap-2 px-4 py-0.5 rounded-full border border-construction text-steel text-sm font-sans bg-white">
+                        <i data-lucide="{{ $icono }}" class="w-4 h-4 text-construction" aria-hidden="true"></i>
+                        {{ $palabra }}
+                    </li>
+                @endforeach
+            </ul>
         </blockquote>
     </div>
 </section>
