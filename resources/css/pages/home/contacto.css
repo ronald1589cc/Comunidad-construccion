@@ -1,39 +1,190 @@
 /* ==========================================================================
    SECTIONS / CONTACTO.CSS
-   Ajustes propios de las fichas de Contacto (ícono y botón).
+   Layout de dos columnas (teléfono + canales) y ajustes de las fichas.
    Reutiliza las clases base de resultados.css (metric-card-interactive, etc.)
    ========================================================================== */
 
-/* Ícono: en hover pasa a caja blanca con trazo azul marino */
+/* ---------- Visual: teléfono + íconos flotantes ---------- */
+#contacto .contacto-visual {
+  position: relative;
+  width: 100%;
+  max-width: 380px;
+  height: 340px;
+  margin: 0 auto;
+}
+@media (min-width: 1024px) {
+  #contacto .contacto-visual { height: 460px; max-width: 420px; }
+}
+
+/* Anillos orbitales */
+#contacto .contacto-orbit {
+  position: absolute;
+  inset: 22% -6% 18% -6%;
+  border: 2px solid var(--color-construction, #7ED321);
+  border-radius: 50%;
+  border-style: dashed;
+  opacity: 0.45;
+  transform: rotate(-24deg);
+}
+#contacto .contacto-orbit--2 {
+  inset: 28% -10% 28% -10%;
+  transform: rotate(40deg);
+  border-style: solid;
+  opacity: 0.3;
+}
+#contacto .contacto-orbit--3 {
+  inset: 28% -10% 28% -10%;
+  transform: rotate(-58deg);
+  border-style: solid;
+  opacity: 0.35;
+}
+
+/* Teléfono */
+#contacto .contacto-phone {
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  height: 110%;
+  width: auto;
+  aspect-ratio: 9 / 17;
+  transform: translate(-50%, -50%) rotate(-12deg);
+  border-radius: 2rem;
+  padding: 0.5rem;
+  background: slategrey;
+  box-shadow: 0 30px 50px -20px rgba(38, 61, 80, 0.55);
+}
+#contacto .contacto-phone__notch {
+  position: absolute;
+  top: 1rem;
+  left: 50%;
+  width: 34%;
+  height: 0.9rem;
+  transform: translateX(-50%);
+  border-radius: 9999px;
+  background: slategrey;
+  z-index: 2;
+}
+#contacto .contacto-phone__screen {
+  width: 100%;
+  height: 100%;
+  border-radius: 1.55rem;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(160deg, #FFFFFF 0%, #EAF6DC 100%);
+}
+#contacto .contacto-phone__img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+/* Fichas flotantes de red social */
+#contacto .contacto-chip {
+  position: absolute;
+  width: 18%;
+  max-width: 76px;
+  aspect-ratio: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 1.1rem;
+  box-shadow: 0 18px 28px -12px rgba(38, 61, 80, 0.45);
+  animation: contacto-float 6s ease-in-out infinite;
+}
+#contacto .contacto-chip svg { width: 52%; height: 52%; }
+
+/* Chips con ícono a todo color: fondo blanco y logo grande */
+#contacto .contacto-chip--full { background: #fff; }
+#contacto .contacto-chip--full svg { width: 74%; height: 74%; }
+
+#contacto .contacto-chip--linkedin { top: 10%; left: 40%; background: #fff; transform: rotate(8deg); }
+#contacto .contacto-chip--substack { top: 26%; left: 72%; background: #fff; transform: rotate(-8deg); animation-delay: -1.5s; }
+#contacto .contacto-chip--mail     { top: 60%; left: 15%; background: #fff; color: #EA4335; transform: rotate(-10deg); animation-delay: -3s; }
+#contacto .contacto-chip--whatsapp { top: 66%; left: 66%; background: #fff; transform: rotate(10deg); animation-delay: -4.5s; }
+
+@keyframes contacto-float {
+  0%, 100% { translate: 0 0; }
+  50%      { translate: 0 -10px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  #contacto .contacto-chip { animation: none; }
+}
+
+/* ---------- Panel de canales ---------- */
+/* Contenedor exterior: esquinas rectas (sin redondeo) + sombra */
+#contacto .contacto-panel {
+  background: #FFFFFF;
+  border-radius: 0;
+  box-shadow: 0 20px 40px -24px rgba(38, 61, 80, 0.35);
+}
+#contacto .contacto-grid {
+  border-radius: 0;
+}
+#contacto .contacto-grid > li {
+  border-radius: 0;
+  border: 0;
+  box-shadow: none;
+}
+
+/* En el ancho de 4 columnas el botón es angosto: permitir salto de línea */
+#contacto .card-action {
+  width: 80%;
+}
+#contacto .card-action a {
+  width: 100%;
+  justify-content: center;
+}
+
+/* ---------- Ícono: color de marca; en hover la caja pasa a blanco y conserva el color ---------- */
 #contacto .icon-box {
+  background-color: color-mix(in srgb, var(--brand) 14%, white);
+  border: 1px solid color-mix(in srgb, var(--brand) 35%, white);
   transition: background-color 0.35s ease, border-color 0.35s ease;
 }
-
+#contacto .icon-box svg {
+  color: var(--brand);
+}
+/* WhatsApp y Gmail: ícono a todo color dentro de la caja */
+#contacto .contacto-full-icon {
+  display: block;
+  width: 1.6rem;
+  height: 1.6rem;
+}
+/* Tamaño por separado de cada ícono (cambia solo el que quieras) */
+#contacto .contacto-full-icon--whatsapp { width: 2.3rem; height: 2.3rem; }
+#contacto .contacto-full-icon--gmail    { width: 1.9rem; height: 1.9rem; }
+#contacto .contacto-full-icon--linkedin { width: 1.6rem; height: 1.6rem; }
+#contacto .contacto-full-icon--substack { width: 1.7rem; height: 1.7rem; }
+#contacto .contacto-full-icon svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
 #contacto .metric-card-interactive:hover .icon-box {
   background-color: #FFFFFF;
-  border-color: #FFFFFF;
+}
+#contacto .metric-card-interactive:hover .card-action a {
+  background-color: #FFFFFF !important;
+  border: solid 1px #FFFFFF !important;
+  color: var(--brand) !important;
+}
+#contacto .metric-card-interactive:hover .card-action a:hover {
+  background-color: var(--brand) !important;
+  border: solid 1px var(--color-steel, #263D50) !important;
+  color: #FFFFFF !important;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--brand) 55%, transparent);
 }
 
-#contacto .metric-card-interactive:hover .icon-box svg {
-  color: var(--color-steel, #263D50);
-}
-
-/* Botón: al hover de la ficha pasa a azul marino; al hover del botón se invierte */
+/* ---------- Botón: color oficial de cada marca (--brand definido en cada ficha) ---------- */
 #contacto .card-action a {
   transition: background-color 0.3s ease, color 0.3s ease,
               border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-#contacto .metric-card-interactive:hover .card-action a {
-  background-color: var(--color-steel, #263D50) !important;
-  border-color: var(--color-steel, #263D50) !important;
+  background-color: var(--brand) !important;
+  border: solid 1px #FFFFFF !important;
   color: #FFFFFF !important;
-}
-
-#contacto .metric-card-interactive:hover .card-action a:hover {
-  background-color: #FFFFFF !important;
-  border-color: #FFFFFF !important;
-  color: var(--color-steel, #263D50) !important;
-  transform: translateY(-2px);
-  box-shadow: 0 8px 20px -6px rgba(38, 61, 80, 0.45);
 }
