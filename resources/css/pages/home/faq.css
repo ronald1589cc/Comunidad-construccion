@@ -4,6 +4,90 @@
    Reutiliza las clases base de resultados.css (slide-card-left, blueprint-corner)
    ========================================================================== */
 
+/* Layout de dos columnas: preguntas a la izquierda, título e imagen a la derecha */
+@media (min-width: 1024px) {
+  #faq .faq-layout {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
+  }
+
+  #faq .faq-col-list { order: 1; }
+  #faq .faq-col-info { order: 2; }
+}
+
+/* Icono cuadrado a la izquierda de cada pregunta */
+#faq .faq-icon-box {
+  width: 36px;
+  height: 36px;
+  background-color: var(--color-steel, #263D50);
+  color: #FFFFFF;
+  transition: background-color 0.3s ease;
+}
+
+#faq .faq-item.is-open .faq-icon-box,
+#faq .faq-item:hover .faq-icon-box {
+  background-color: var(--color-construction, #F47721);
+}
+
+/* Imagen con esquinas redondeadas y mordida circular abajo a la derecha */
+#faq .faq-visual-wrap {
+  position: relative;
+  width: 100%;
+  max-width: 440px;
+}
+
+/* Redondea las puntas donde la mordida toca los bordes (~5px) */
+#faq .faq-visual-round {
+  filter: url(#faq-round);
+}
+
+#faq .faq-visual {
+  aspect-ratio: 1 / 1;
+  border-radius: 5px;
+  overflow: hidden;
+  background-color: rgba(38, 61, 80, 0.08);
+  -webkit-mask: radial-gradient(circle 58px at 100% 100%, transparent 57px, #000 58px);
+  mask: radial-gradient(circle 58px at 100% 100%, transparent 57px, #000 58px);
+}
+
+#faq .faq-visual-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* Ficha circular naranja dentro de la mordida. */
+#faq .faq-float {
+  position: absolute;
+  right: -12px;
+  bottom: -12px;
+  left: auto;
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: #FFFFFF;
+  color: var(--color-construction, #F47721);
+  box-shadow: 0 14px 30px -12px rgba(38, 61, 80, 0.4);
+  animation: faq-float 3.5s ease-in-out infinite;
+  border: solid 1px #8584843a;
+}
+
+@keyframes faq-float {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+
+#faq .faq-float svg {
+  stroke-width: 3.5;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #faq .faq-float { animation: none; }
+}
+
 /* Ficha: bordes rectos, corner naranja compacto */
 #faq .faq-item {
   position: relative;
@@ -70,8 +154,10 @@
   transform: rotate(180deg);
 }
 
-/* Respuesta: altura animada con grid (0fr a 1fr), sin max-height fijo */
+/* Respuesta: altura animada con grid */
 #faq .faq-answer {
+  -webkit-user-select: none;
+  user-select: none;
   display: grid;
   grid-template-rows: 0fr;
   visibility: hidden;

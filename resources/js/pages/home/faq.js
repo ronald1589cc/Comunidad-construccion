@@ -30,6 +30,11 @@ export function initFaq() {
         });
     });
 
+    document.addEventListener('click', (e) => {
+        if (e.target.closest('.faq-toggle')) return;
+        items.forEach((item) => setOpen(item, false));
+    });
+
     // Entrada escalonada
     items.forEach((item, i) => item.style.setProperty('--delay', `${i * 60}ms`));
 
