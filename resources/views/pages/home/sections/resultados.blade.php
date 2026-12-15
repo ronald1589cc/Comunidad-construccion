@@ -24,11 +24,7 @@
             <div class="res-intro slide-card-left lg:col-span-6 text-center lg:text-left">
                 <!-- Pastilla Resultados -->
                 <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-6 shadow-2xs">
-                    <svg viewBox="0 0 24 24" width="14" height="14" fill="currentColor" aria-hidden="true">
-                        <rect x="3" y="13" width="4" height="8" rx="1"/>
-                        <rect x="10" y="8" width="4" height="13" rx="1"/>
-                        <rect x="17" y="3" width="4" height="18" rx="1"/>
-                    </svg>
+                    <i data-lucide="chart-no-axes-combined" class="w-4 h-4" aria-hidden="true"></i>
                     Resultados
                 </span>
 

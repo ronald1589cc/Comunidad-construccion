@@ -16,7 +16,6 @@
   #contacto .contacto-visual { height: 460px; max-width: 420px; }
 }
 
-/* Anillos orbitales */
 #contacto .contacto-orbit {
   position: absolute;
   inset: 22% -6% 18% -6%;
@@ -28,7 +27,7 @@
 }
 #contacto .contacto-orbit--2 {
   inset: 28% -10% 28% -10%;
-  transform: rotate(40deg);
+  transform: rotate(30deg);
   border-style: solid;
   opacity: 0.3;
 }
@@ -39,7 +38,6 @@
   opacity: 0.35;
 }
 
-/* Teléfono */
 #contacto .contacto-phone {
   position: absolute;
   left: 50%;
@@ -82,7 +80,6 @@
   display: block;
 }
 
-/* Fichas flotantes de red social */
 #contacto .contacto-chip {
   position: absolute;
   width: 18%;
@@ -97,7 +94,6 @@
 }
 #contacto .contacto-chip svg { width: 52%; height: 52%; }
 
-/* Chips con ícono a todo color: fondo blanco y logo grande */
 #contacto .contacto-chip--full { background: #fff; }
 #contacto .contacto-chip--full svg { width: 74%; height: 74%; }
 
@@ -115,7 +111,6 @@
 }
 
 /* ---------- Panel de canales ---------- */
-/* Contenedor exterior: esquinas rectas (sin redondeo) + sombra */
 #contacto .contacto-panel {
   background: #FFFFFF;
   border-radius: 0;
@@ -130,7 +125,6 @@
   box-shadow: none;
 }
 
-/* En el ancho de 4 columnas el botón es angosto: permitir salto de línea */
 #contacto .card-action {
   width: 80%;
 }
@@ -139,7 +133,6 @@
   justify-content: center;
 }
 
-/* ---------- Ícono: color de marca; en hover la caja pasa a blanco y conserva el color ---------- */
 #contacto .icon-box {
   background-color: color-mix(in srgb, var(--brand) 14%, white);
   border: 1px solid color-mix(in srgb, var(--brand) 35%, white);
@@ -148,13 +141,13 @@
 #contacto .icon-box svg {
   color: var(--brand);
 }
-/* WhatsApp y Gmail: ícono a todo color dentro de la caja */
+
 #contacto .contacto-full-icon {
   display: block;
   width: 1.6rem;
   height: 1.6rem;
 }
-/* Tamaño por separado de cada ícono (cambia solo el que quieras) */
+
 #contacto .contacto-full-icon--whatsapp { width: 2.3rem; height: 2.3rem; }
 #contacto .contacto-full-icon--gmail    { width: 1.9rem; height: 1.9rem; }
 #contacto .contacto-full-icon--linkedin { width: 1.6rem; height: 1.6rem; }
@@ -180,7 +173,6 @@
   box-shadow: 0 8px 20px -6px color-mix(in srgb, var(--brand) 55%, transparent);
 }
 
-/* ---------- Botón: color oficial de cada marca (--brand definido en cada ficha) ---------- */
 #contacto .card-action a {
   transition: background-color 0.3s ease, color 0.3s ease,
               border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;

@@ -1,31 +1,140 @@
 /* ==========================================================================
    SECTIONS / LEGAL.CSS
-   Fichas de texto legal (privacidad, términos y normas).
+   Fichas de texto legal (privacidad, términos y normas) en layout horizontal.
    Reutiliza las clases base de resultados.css (slide-card-left, blueprint-corner)
    ========================================================================== */
 
+/* ---------- Ficha ---------- */
 #legal .legal-card {
   position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
   background-color: #FFFFFF;
-  border: 1px solid rgba(38, 61, 80, 0.28);
+  border: 1px solid rgba(38, 61, 80, 0.22);
   border-radius: 0;
   box-sizing: border-box;
+  box-shadow: 0 14px 28px -18px rgba(38, 61, 80, 0.35);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
   /* Deja espacio si un enlace del footer salta a #privacidad, #terminos o #normas */
   scroll-margin-top: 6rem;
 }
+@media (min-width: 640px) {
+  #legal .legal-card {
+    flex-direction: row;
+    align-items: center;
+    gap: 2rem;
+  }
+}
 
 #legal .legal-card:hover {
   border-color: var(--color-construction, #F47721);
-  box-shadow: 0 10px 24px -10px rgba(244, 119, 33, 0.25);
+  box-shadow: 0 14px 30px -12px rgba(244, 119, 33, 0.3);
 }
 
 /* Corner compacto */
 #legal .legal-card .blueprint-corner {
-  top: 6px;
-  right: 6px;
+  top: 10px;
+  right: 10px;
   width: 10px;
   height: 10px;
   border-top-width: 2px;
   border-right-width: 2px;
+  transition: border-color 0.3s ease;
+}
+
+/* Corner azul al hacer hover en la tarjeta */
+#legal .legal-card:hover .blueprint-corner {
+  border-top-color: var(--color-steel, #263D50);
+  border-right-color: var(--color-steel, #263D50);
+}
+
+/* ---------- Ícono circular ---------- */
+#legal .legal-icon {
+  position: relative;
+  flex-shrink: 0;
+  width: 4.5rem;
+  height: 4.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 4px solid rgba(244, 119, 33, 0.45);
+  border-radius: 9999px;
+  background: rgba(244, 119, 33, 0.07);
+  transition: transform 0.3s ease, border-color 0.3s ease;
+}
+@media (min-width: 640px) {
+  #legal .legal-icon {
+    width: 6.5rem;
+    height: 6.5rem;
+    border-width: 5px;
+  }
+}
+
+/* Fondo actual (azul + borde naranja), aparece con fade al hacer hover */
+#legal .legal-icon::before {
+  content: "";
+  position: absolute;
+  inset: -4px;
+  border: 4px solid transparent;
+  border-radius: inherit;
+  background:
+    radial-gradient(circle at 30% 25%, #2F5486 0%, #14263B 75%) padding-box,
+    linear-gradient(145deg, #FFC48F 0%, var(--color-construction, #F47721) 100%) border-box;
+  box-shadow: 0 0 0 1px rgba(244, 119, 33, 0.4), 0 14px 28px -8px rgba(244, 119, 33, 0.7);
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+@media (min-width: 640px) {
+  #legal .legal-icon::before {
+    inset: -5px;
+    border-width: 5px;
+  }
+}
+
+#legal .legal-icon svg {
+  position: relative; /* queda por encima del ::before */
+  z-index: 1;
+  width: 2rem;
+  height: 2rem;
+  color: var(--color-construction, #F47721);
+  stroke-width: 1.6;
+  transition: color 0.3s ease, filter 0.3s ease;
+}
+@media (min-width: 640px) {
+  #legal .legal-icon svg { width: 2.9rem; height: 2.9rem; }
+}
+
+/* ---------- Hover de la tarjeta ---------- */
+#legal .legal-card:hover .legal-icon {
+  transform: scale(1.04);
+}
+#legal .legal-card:hover .legal-icon::before {
+  opacity: 1;
+}
+#legal .legal-card:hover .legal-icon svg {
+  color: #FFB070;
+  filter: drop-shadow(0 0 6px rgba(244, 119, 33, 0.65));
+}
+
+/* ---------- Imagen ---------- */
+#legal .legal-visual svg { display: block; }
+
+#legal .legal-image {
+  display: block;
+  width: 100%;
+  aspect-ratio: 520 / 430;
+  object-fit: cover;
+}
+
+#legal .clipped {
+  clip-path: polygon(50% 0%, 100% 12%, 92% 85%, 50% 100%, 8% 85%, 0% 12%);
+}
+
+/* Sombra inferior, fuera del recorte */
+#legal .legal-shadow {
+  width: 100%;
+  height: auto;
+  margin-top: -0.25rem;
 }

@@ -46,12 +46,10 @@
     ];
 @endphp
 <section id="contacto" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="contacto-title">
-
-    <!-- Círculos decorativos de fondo (esquinas) -->
-    <div class="max-w-6xl mx-auto relative grid grid-cols-1 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] gap-10 lg:gap-8 items-center">
+    <div class="max-w-6xl mx-auto relative grid grid-cols-1 lg:grid-cols-[minmax(0,7fr)_minmax(0,5fr)] gap-10 lg:gap-8 items-center">
 
         <!-- Visual -->
-        <div class="contacto-visual fade-up" aria-hidden="true">
+        <div class="contacto-visual fade-up lg:order-2" aria-hidden="true">
             <span class="contacto-orbit"></span>
             <span class="contacto-orbit contacto-orbit--2"></span>
             <span class="contacto-orbit contacto-orbit--3"></span>
@@ -70,7 +68,7 @@
         </div>
 
         <!-- Contenido -->
-        <div class="min-w-0">
+        <div class="min-w-0 lg:order-1">
             <div class="text-center lg:text-left mb-8 md:mb-10 fade-up">
                 <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
                     <i data-lucide="phone-log" class="w-3.5 h-3.5" aria-hidden="true"></i>
