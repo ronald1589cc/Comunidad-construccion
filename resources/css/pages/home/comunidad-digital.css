@@ -1,0 +1,226 @@
+/* ==========================================================================
+   SECTIONS / COMUNIDAD-DIGITAL.CSS
+   Sección unificada: IA (En desarrollo) + Solicitar Acceso + CTA Final.
+   Layout: tres banners horizontales (ícono + divisor + texto + ilustración).
+   Reutiliza las clases base de resultados.css (slide-card-left, blueprint-corner)
+   ========================================================================== */
+
+#ia,
+#solicitar-acceso {
+  scroll-margin-top: 88px;
+}
+
+#cta-final .banner-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+#cta-final .banner-card > :not(.blueprint-corner) {
+  position: relative;
+  z-index: 1;
+}
+
+#cta-final .banner-card::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0px;
+  background: var(--color-construction, #F47721);
+  z-index: 2;
+  transition: width 0.45s ease;
+}
+
+#cta-final .banner-card:hover::before {
+  width: 100%;
+}
+
+/* ---------- Cuerpo: ícono + divisor + contenido ---------- */
+#cta-final .banner-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  #cta-final .banner-body {
+    gap: 1.75rem;
+    padding: 1.5rem 1.5rem;
+  }
+}
+
+#cta-final .banner-icon {
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--color-construction, #F47721);
+  border: 1px solid rgba(38, 61, 80, 0.12);
+  box-shadow: 0 10px 24px -12px rgba(38, 61, 80, 0.35);
+}
+
+#cta-final .banner-icon svg {
+  width: 30px;
+  height: 30px;
+}
+
+@media (min-width: 640px) {
+  #cta-final .banner-icon {
+    display: flex;
+  }
+}
+
+#cta-final .banner-icon {
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease,
+              transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+#cta-final .banner-card:hover .banner-icon,
+#cta-final .banner-icon:hover {
+  background: var(--color-construction, #F47721);
+  border-color: var(--color-construction, #F47721);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+  box-shadow: 0 14px 28px -12px rgba(244, 119, 33, 0.55);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cta-final .banner-icon {
+    transition: none;
+  }
+
+  #cta-final .banner-card:hover .banner-icon,
+  #cta-final .banner-icon:hover {
+    transform: none;
+  }
+}
+
+#cta-final .banner-content {
+  min-width: 0;
+}
+
+@media (min-width: 640px) {
+  #cta-final .banner-content {
+    padding-left: 1.75rem;
+    border-left: 2px solid var(--color-construction, #F47721);
+  }
+}
+
+/* Esquina naraja pequeña superior derecha */
+#cta-final .banner-card .blueprint-corner {
+  position: absolute;
+  top: 14px;
+  right: 12px;
+  z-index: 3;
+  pointer-events: none;
+}
+
+/* ---------- Imagen ---------- */
+#cta-final .banner-media {
+  position: relative;
+  flex: 0 0 auto;
+  height: 140px;
+  overflow: hidden;
+}
+
+#cta-final .banner-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+@media (min-width: 768px) {
+  #cta-final .banner-card {
+    flex-direction: row;
+    min-height: 200px;
+  }
+
+  #cta-final .banner-card--reverse .banner-media {
+    order: -1;
+  }
+
+  #cta-final .banner-media {
+    flex: 0 0 42%;
+    height: auto;
+    align-self: stretch;
+  }
+
+  #cta-final .banner-media img {
+    position: absolute;
+    inset: 0;
+  }
+
+  #cta-final .banner-media--right img {
+    object-position: right center;
+    -webkit-mask-image: linear-gradient(to right, transparent, #000 22%);
+    mask-image: linear-gradient(to right, transparent, #000 22%);
+  }
+
+  #cta-final .banner-media--left img {
+    object-position: left center;
+    -webkit-mask-image: linear-gradient(to left, transparent, #000 22%);
+    mask-image: linear-gradient(to left, transparent, #000 22%);
+  }
+}
+
+/* ---------- Banner 1 ---------- */
+#cta-final .ia-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 119, 33, 0.10), transparent 55%),
+    #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}
+
+/* Patrón de puntos que se desvanece hacia abajo */
+#cta-final .ia-card::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background-image: radial-gradient(rgba(38, 61, 80, 0.14) 1px, transparent 1px);
+  background-size: 18px 18px;
+  -webkit-mask-image: linear-gradient(to bottom, #000, transparent 55%);
+  mask-image: linear-gradient(to bottom, #000, transparent 55%);
+}
+
+/* ---------- Banner 2 ---------- */
+#cta-final .access-card {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(244, 119, 33, 0.28), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--color-steel, #263D50);
+  border: 1px solid var(--color-steel, #263D50);
+  box-shadow: 0 18px 40px -18px rgba(38, 61, 80, 0.55);
+}
+
+#cta-final .access-card .banner-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+/* ---------- Banner 3 ---------- */
+#cta-final .cta-card {
+  background:
+    radial-gradient(circle at 100% 100%, rgba(244, 119, 33, 0.10), transparent 45%),
+    linear-gradient(120deg, #FFFFFF 55%, rgba(233, 236, 239, 0.7));
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}

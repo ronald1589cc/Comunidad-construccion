@@ -17,7 +17,7 @@
 @import "./pages/home/faq.css";
 @import "./pages/home/contacto.css";
 @import "./pages/home/legal.css";
-@import "./pages/home/ecosistema-digital.css";
+@import "./pages/home/comunidad-digital.css";
 
 /* Páginas: Comunidades (resources/views/pages/comunidades/) */
 @import "./pages/comunidades/rutas.css";

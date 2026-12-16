@@ -24,7 +24,7 @@ import { initEcosistema } from './pages/home/ecosistema';
 import { initFaq } from './pages/home/faq';
 import { initContacto } from './pages/home/contacto';
 import { initLegal } from './pages/home/legal';
-import { initCtaFinal } from './pages/home/ecosistema-digital';
+import { initCtaFinal } from './pages/home/comunidad-digital';
 
 // 3. Páginas: Comunidades (resources/views/pages/comunidades/)
 import { initRutas } from './pages/comunidades/rutas';

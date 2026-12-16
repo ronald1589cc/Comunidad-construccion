@@ -33,7 +33,7 @@
     @include('pages.home.sections.legal')
 
     <!-- Inteligencia Artificial, Solicitar Acceso y Llamada a la Acción Final -->
-    @include('pages.home.sections.ecosistema-digital')
+    @include('pages.home.sections.comunidad-digital')
 @endsection
 
 @section('footer')
