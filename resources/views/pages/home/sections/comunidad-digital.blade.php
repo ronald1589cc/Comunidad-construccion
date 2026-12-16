@@ -1,10 +1,10 @@
-<section id="cta-final" class="w-full py-20 md:py-28 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="cta-final-title">
+<section id="cta-final" class="w-full py-20 md:py-28 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="comunidad-digital-title">
     <div class="text-center mb-6 md:mb-10 fade-up">
         <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
             <i data-lucide="sparkles" class="w-4 h-4" aria-hidden="true"></i>     
             IA - Comunidad
         </span>
-        <h2 id="faq-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight">
+        <h2 id="comunidad-digital-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight">
             IA en desarrollo - <span class="text-construction">Solicitar acceso</span>
         </h2>
         <p class="mt-4 text-sm md:text-base text-carbon/80 font-sans leading-relaxed max-w-4xl mx-auto text-center">
