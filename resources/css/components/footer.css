@@ -1,30 +1,173 @@
 /* ==========================================================================
    SECTIONS / FOOTER.CSS
-   Footer oscuro con cuadrícula blueprint tenue y marcadores naranjas.
+   Footer compacto y centrado con foto de obra al atardecer, columnas
+   divididas y pestaña naranja. La tipografía (tamaños, colores, fuentes)
+   viene de las clases Tailwind originales del Blade.
    ========================================================================== */
 
-/* Cuadrícula de plano en blanco muy tenue sobre el fondo carbón */
-footer.footer-blueprint {
+.footer-hero {
+  --footer-orange: var(--color-construction, #F47721);
+  --footer-dark: #0b111a;
+  --footer-side: clamp(1.5rem, 6vw, 5rem);
+  --footer-max: 76rem;
+  background: var(--footer-dark);
+}
+
+/* ---------- Bloque principal ---------- */
+.footer-main {
   position: relative;
-  background-image:
-    linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
-    linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
-  background-size: 38px 38px;
-  background-position: center center;
-  border-top: 3px solid var(--color-construction, #F47721);
+  overflow: hidden;
+  padding: 3rem var(--footer-side) 5rem;
+  background:
+    linear-gradient(90deg, rgba(8, 12, 20, 0.25) 0%, rgba(8, 12, 20, 0.45) 40%, rgba(8, 12, 20, 0.45) 100%),
+    linear-gradient(180deg, rgba(8, 12, 20, 0.35) 0%, rgba(8, 12, 20, 0.185) 40%, rgba(8, 12, 20, 0.5) 100%),
+    url('/img/footer/footer-bg.webp') center / cover no-repeat,
+    linear-gradient(135deg, #0b111a, #1a1f2b);
+  border-bottom: 3px solid var(--footer-orange);
+  text-shadow: 0 1px 6px rgb(0, 0, 0);
 }
 
-/* Cuadrito naranja antes de cada título de columna */
-.footer-title::before {
+.footer-grid {
+  position: relative;
+  z-index: 2;
+  max-width: var(--footer-max);
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2rem;
+}
+
+@media (min-width: 768px) {
+  .footer-grid {
+    grid-template-columns: 1.25fr 1.1fr 1.15fr 1.2fr;
+    gap: 0;
+  }
+}
+
+.footer-tab {
+  position: absolute;
+  z-index: 1;
+  left: 3%;
+  bottom: 0;
+  width: 46%;
+  height: 14px;
+  background: var(--footer-orange);
+  clip-path: polygon(0 100%, 2.5% 0, 97.5% 0, 100% 100%);
+  pointer-events: none;
+}
+
+.footer-tab::after {
   content: "";
-  display: inline-block;
-  width: 8px;
-  height: 8px;
-  margin-right: 8px;
-  background-color: var(--color-construction, #F47721);
+  position: absolute;
+  inset: 2px 2px 0 2px;
+  background: rgba(10, 15, 24, 0.92);
+  clip-path: polygon(0 100%, 2.5% 0, 97.5% 0, 100% 100%);
 }
 
-/* Enlaces: se desplazan un poco al pasar el cursor */
+/* ---------- Logo ---------- */
+.footer-logo {
+  display: block;
+  width: 100%;
+  max-width: 240px;
+  height: auto;
+  margin-bottom: 1rem;
+}
+
+.footer-socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.footer-social {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--footer-orange);
+  border-radius: 50%;
+  color: #fff;
+  background: rgba(0, 0, 0, 0.4);
+  transition: background-color 0.3s ease, transform 0.3s ease;
+}
+
+.footer-social svg {
+  width: 17px;
+  height: 17px;
+}
+
+.footer-social:hover {
+  background: var(--footer-orange);
+  transform: translateY(-2px);
+}
+
+/* ---------- Columnas ---------- */
+.footer-col {
+  position: relative;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  column-gap: 0.6rem;
+  align-content: start;
+  align-items: center;
+}
+
+.footer-col > .footer-list {
+  grid-column: 1 / -1;
+}
+
+@media (min-width: 768px) {
+  .footer-brand {
+    padding-right: 1.5rem;
+  }
+
+  .footer-col {
+    padding: 0.25rem 1rem 0.25rem 1.75rem;
+  }
+
+  .footer-col::before {
+    content: "";
+    position: absolute;
+    top: -0.25rem;
+    bottom: -0.25rem;
+    left: 0;
+    width: 1px;
+    background: linear-gradient(
+      to bottom,
+      rgba(255, 255, 255, 0) 0%,
+      rgba(255, 255, 255, 0.45) 20%,
+      rgba(255, 255, 255, 0.45) 80%,
+      rgba(255, 255, 255, 0) 100%
+    );
+  }
+}
+
+.footer-icon {
+  width: 24px;
+  height: 24px;
+  color: var(--footer-orange);
+}
+
+.footer-list {
+  list-style: none;
+  margin: 0.8rem 0 0;
+  padding: 0;
+  display: grid;
+  gap: 0.55rem;
+}
+
+.footer-list--cols {
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem 1.25rem;
+}
+
+@media (max-width: 480px) {
+  .footer-list--cols {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Enlaces ---------- */
 .footer-link {
   display: inline-block;
   transition: color 0.3s ease, transform 0.3s ease;
@@ -34,16 +177,48 @@ footer.footer-blueprint {
   transform: translateX(3px);
 }
 
-/* Aviso legal y copyright separados por una línea de plano */
+/* ---------- Barra inferior ---------- */
+.footer-bottom {
+  background: linear-gradient(180deg, #0d131d 0%, #080c13 100%);
+  padding: 0.9rem var(--footer-side);
+}
+
+.footer-bottom-inner {
+  max-width: var(--footer-max);
+  margin: 0 auto;
+}
+
+.footer-bottom-row {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+@media (min-width: 768px) {
+  .footer-bottom-row {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.footer-slogan {
+  color: var(--footer-orange);
+}
+
 .footer-note {
-  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  margin: 0.6rem 0 0;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .footer-link {
-    transition: color 0.3s ease;
+  .footer-link,
+  .footer-social {
+    transition: color 0.3s ease, background-color 0.3s ease;
   }
-  .footer-link:hover {
+  .footer-link:hover,
+  .footer-social:hover {
     transform: none;
   }
 }
