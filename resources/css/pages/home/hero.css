@@ -6,7 +6,6 @@
 /* ---------- Contenedor y fondos ---------- */
 .hs { 
   --hs-panel-bg: rgba(255, 255, 255, 0.5);
-  --hs-panel-radius: 5px;
   height: 100svh;
   min-height: 560px; 
   overflow: hidden; 
@@ -32,7 +31,6 @@
 @keyframes hs-kbIn  { from { transform: scale(1); }    to { transform: scale(1.25); } }
 @keyframes hs-kbOut { from { transform: scale(1.25); } to { transform: scale(1); } }
 
-/* Piezas de la transición (las crea el JS) */
 .hs-tile { position: absolute; overflow: hidden; }
 .hs-tile-in { position: absolute; background: var(--img) center / cover no-repeat; }
 
@@ -41,17 +39,18 @@
 .hs-slide.is-active, .hs-slide.is-leaving { visibility: visible; }
 .hs-slide.is-active { pointer-events: auto; }
 
-/* Escenario de diseño 1905x880 que se escala con el ancho (el JS aplica el scale en desktop) */
 .hs-stage { position: absolute; left: 0; top: 0; width: 1905px; height: 880px; transform-origin: 0 0;
-  display: flex; align-items: center; padding-left: 413px; }
-.hs-group { position: relative; width: 1000px; top: -50px; left: -80px; }
-.hs-panel { position: absolute; inset: 0; background: var(--hs-panel-bg); border-radius: var(--hs-panel-radius); }
-.hs-panel-2 { inset: auto; width: 80%; height: 75%; }
-.hs-panel-2.is-up   { left: 40%; top: 50%; }
-.hs-panel-2.is-down { left: 50%; top: 35%; }
+  display: flex; align-items: center; justify-content: center; }
+.hs-group { position: relative; width: 1000px; }
+.hs-panel {
+  position: absolute;
+  inset: -20px;
+  background: var(--hs-panel-bg);
+  border-radius: 60px;
+  filter: blur(55px);
+}
 .hs-content { position: relative; z-index: 1; padding: 60px 64px; text-align: center; }
 
-/* Tamaños (el color y la fuente vienen de las clases Tailwind del blade) */
 .hs-badge { font-size: 20px; line-height: 28px; margin-bottom: 24px; }
 .hs-title { font-size: 54px; line-height: 64px; }
 .hs-sub   { font-size: 25px; line-height: 36px; margin-top: 24px; }
@@ -65,22 +64,22 @@
 .hs-btns-in { display: flex; }
 
 /* Entrada */
-.is-active .hs-panel { animation: hs-panelIn 1s linear both; }
+.is-active .hs-panel { animation: hs-panelIn 1.5s cubic-bezier(.86,0,.07,1) both; }
 .is-active .hs-badge .hs-clip, .is-active .hs-title .hs-clip { animation: hs-clipInX 1.5s cubic-bezier(.86,0,.07,1) both; }
 .is-active .hs-badge .hs-mv,   .is-active .hs-title .hs-mv   { animation: hs-fromLeft 1.5s cubic-bezier(.86,0,.07,1) both; }
-.is-active .hs-sub .hs-clip, .is-active .hs-stats .hs-clip { animation: hs-clipInY 2s cubic-bezier(.86,0,.07,1) .02s both; }
-.is-active .hs-sub .hs-mv,   .is-active .hs-stats .hs-mv   { animation: hs-fromBottom 2s cubic-bezier(.86,0,.07,1) .02s both; }
-.is-active .hs-btns .hs-mv { animation: hs-fromLeftBtn 1.3s cubic-bezier(.55,.085,.68,.53) .03s both, hs-fadeIn .4s linear .03s both; }
+.is-active .hs-sub .hs-clip, .is-active .hs-stats .hs-clip { animation: hs-clipInY 1.5s cubic-bezier(.86,0,.07,1) both; }
+.is-active .hs-sub .hs-mv,   .is-active .hs-stats .hs-mv   { animation: hs-fromBottom 1.5s cubic-bezier(.86,0,.07,1) both; }
+.is-active .hs-btns .hs-mv { animation: hs-fromLeftBtn 1.5s cubic-bezier(.86,0,.07,1) both, hs-fadeIn 1.5s cubic-bezier(.86,0,.07,1) both; }
 
-/* Salida (los paneles se van con un fundido) */
+/* Salida */
 .is-leaving .hs-badge .hs-clip, .is-leaving .hs-title .hs-clip { animation: hs-clipOutX 1s cubic-bezier(.86,0,.07,1) both; }
 .is-leaving .hs-badge .hs-mv,   .is-leaving .hs-title .hs-mv   { animation: hs-toLeft 1s cubic-bezier(.86,0,.07,1) both; }
 .is-leaving .hs-sub .hs-clip, .is-leaving .hs-stats .hs-clip { animation: hs-clipOutY 1s cubic-bezier(.86,0,.07,1) both; }
 .is-leaving .hs-sub .hs-mv,   .is-leaving .hs-stats .hs-mv { animation: hs-toBottom 1s cubic-bezier(.86,0,.07,1) both; }
-.is-leaving .hs-panel { animation: hs-panelOut .6s ease both; }
+.is-leaving .hs-panel { animation: hs-panelOut 1s cubic-bezier(.86,0,.07,1) both; }
 
 @keyframes hs-panelOut { to { opacity: 0; } }
-@keyframes hs-panelIn  { from { transform: translateX(-1500px); } to { transform: none; } }
+@keyframes hs-panelIn  { from { transform: translateX(-1100px); } to { transform: none; } }
 @keyframes hs-clipInX  { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
 @keyframes hs-clipOutX { from { clip-path: inset(0 0 0 0); } to { clip-path: inset(0 100% 0 0); } }
 @keyframes hs-clipInY  { from { clip-path: inset(100% 0 0 0); } to { clip-path: inset(0 0 0 0); } }
@@ -96,9 +95,8 @@
 
 .hs-slide .hs-btns { opacity: 0; visibility: hidden; pointer-events: none; }
 .hs-slide.is-active .hs-btns { opacity: 1; visibility: visible; pointer-events: auto; }
-.hs-slide.is-leaving .hs-btns { transition: opacity .2s ease, visibility 0s linear .2s; }
+.hs-slide.is-leaving .hs-btns { transition: opacity 1s cubic-bezier(.86,0,.07,1), visibility 0s linear 1s; }
 
-/* El componente botón trae transition-all: se limita para que no retrase la visibilidad */
 .hs .hs-btns-in > * { transition-property: color, background-color, border-color, box-shadow; }
 
 /* ---------- Móvil / tablet ---------- */
@@ -106,7 +104,7 @@
   .hs { height: 100svh; min-height: 650px; }
   .hs-stage { width: 100%; height: 100%; transform: none !important; padding: 88px 4% 48px; }   /* 88px = espacio para el navbar fijo */
   .hs-group { width: 100%; overflow: hidden; top: -10px; left: 0; }
-  .hs-panel-2 { display: none; }
+  .hs-panel { inset: 32px; border-radius: 24px; filter: blur(16px); }
   .hs-content { padding: 26px 20px; }
   .hs-badge { font-size: 12px; line-height: 18px; margin-bottom: 16px; }
   .hs-title { font-size: 26px; line-height: 32px; }

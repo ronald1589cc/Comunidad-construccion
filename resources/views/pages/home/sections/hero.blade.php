@@ -48,7 +48,6 @@
             <div class="hs-stage">
                 <div class="hs-group">
                     <div class="hs-panel"></div>
-                    <div class="hs-panel hs-panel-2 {{ $loop->odd ? 'is-up' : 'is-down' }}"></div>
 
                     <div class="hs-content">
                         <div class="hs-badge">
