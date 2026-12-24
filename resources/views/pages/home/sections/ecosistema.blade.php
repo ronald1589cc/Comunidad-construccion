@@ -19,12 +19,12 @@
         'Proyecto ejecutado',
     ];
 @endphp
-<section id="ecosistema" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="ecosistema-title">
-    <div class="ecosistema-layout max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] gap-10 lg:gap-8 items-center">
+<section id="ecosistema" class="w-full py-12 md:py-16 lg:py-24 px-4 sm:px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="ecosistema-title">
+    <div class="ecosistema-layout max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-[minmax(0,1.9fr)_minmax(0,1fr)] gap-0 lg:gap-8 items-center">
 
         <!-- Columna izquierda: encabezado + 8 soluciones -->
         <div class="text-center lg:text-left">
-            <div class="mb-8 fade-up">
+            <div class="mb-5 lg:mb-8 fade-up">
                 <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
                     <i data-lucide="network" class="w-4 h-4" aria-hidden="true"></i>
                     Ecosistema
@@ -37,6 +37,21 @@
                 </p>
             </div>
 
+            <!-- Pestañas: solo móvil y tablet (las activa ecosistema.js) -->
+            <div class="eco-tabs" role="tablist" aria-label="Contenido del ecosistema">
+                <button type="button" role="tab" id="eco-tab-soluciones" class="eco-tab font-heading"
+                        aria-controls="eco-panel-soluciones" aria-selected="true" data-eco-tab="soluciones">
+                    <i data-lucide="layout-grid" class="w-4 h-4" aria-hidden="true"></i>
+                    Soluciones
+                </button>
+                <button type="button" role="tab" id="eco-tab-flujo" class="eco-tab font-heading"
+                        aria-controls="eco-panel-flujo" aria-selected="false" tabindex="-1" data-eco-tab="flujo">
+                    <i data-lucide="workflow" class="w-4 h-4" aria-hidden="true"></i>
+                    Flujo
+                </button>
+            </div>
+
+            <div id="eco-panel-soluciones" class="eco-panel is-active" data-eco-panel="soluciones">
             <ul role="list" data-ecosistema-grid
                 class="grid grid-cols-2 md:grid-cols-4 gap-3 list-none p-0 m-0">
                 @foreach ($soluciones as $s)
@@ -52,11 +67,12 @@
                     </li>
                 @endforeach
             </ul>
+            </div>
         </div>
 
         <!-- Columna derecha: flujo del proyecto -->
-        <div class="flow-col slide-card-left w-full max-w-md mx-auto lg:max-w-none text-left">
-            <p class="flex items-center justify-center gap-3 text-sm md:text-base font-bold font-heading text-steel text-center mb-5">
+        <div id="eco-panel-flujo" data-eco-panel="flujo" class="eco-panel flow-col slide-card-left w-full max-w-md mx-auto lg:max-w-none text-left">
+            <p class="flow-title flex items-center justify-center gap-3 text-sm md:text-base font-bold font-heading text-steel text-center mb-5">
                 <span class="icon-box w-7 h-7 rounded-lg bg-construction/10 border border-construction/30 flex items-center justify-center shrink-0">
                     <i data-lucide="workflow" class="w-4 h-4 text-construction" aria-hidden="true"></i>
                 </span>

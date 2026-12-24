@@ -7,12 +7,13 @@
         <h2 id="comunidad-digital-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight">
             IA en desarrollo - <span class="text-construction">Solicitar acceso</span>
         </h2>
-        <p class="mt-4 text-sm md:text-base text-carbon/80 font-sans leading-relaxed max-w-4xl mx-auto text-center">
+        <p class="hidden lg:block mt-4 text-sm md:text-base text-carbon/80 font-sans leading-relaxed max-w-4xl mx-auto text-center">
             Conectamos empresas y profesionales de arquitectura, ingeniería y construcción en una comunidad inteligente, segura y orientada a generar oportunidades y grandes proyectos.
         </p>
     </div>
 
-    <div class="max-w-6xl mx-auto flex flex-col gap-6">
+    <div class="cd-viewport">
+    <div class="cd-track max-w-6xl mx-auto flex flex-col gap-6">
 
         <!-- Banner 1 -->
         <div id="ia" class="ia-card banner-card slide-card-left">
@@ -106,5 +107,6 @@
                 <img src="{{ asset('img/home/comunidad-ia-3.webp') }}" alt="" loading="lazy" onerror="this.style.display='none'">
             </div>
         </div>
+    </div>
     </div>
 </section>

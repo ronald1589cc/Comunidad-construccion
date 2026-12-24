@@ -49,7 +49,7 @@
   pointer-events: none;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 640px) {
   #comunidades .com-card:hover .com-back .card-action {
     pointer-events: auto;
   }
@@ -91,19 +91,30 @@
   pointer-events: none;
 }
 
-#comunidades .com-card:hover .com-line,
 #comunidades .com-card.is-flipped .com-line {
   transform: scaleX(1);
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  #comunidades .com-card:hover .com-line {
+    transform: scaleX(1);
+  }
 }
 
 #comunidades .com-line {
   transition: transform 0.5s ease;
 }
 
-#comunidades .com-card:hover .com-line,
 #comunidades .com-card.is-flipped .com-line {
   transform: scaleX(1);
   transition: transform 0.7s cubic-bezier(0, 0, 1, 1);
+}
+
+@media (hover: hover) and (min-width: 640px) {
+  #comunidades .com-card:hover .com-line {
+    transform: scaleX(1);
+    transition: transform 0.7s cubic-bezier(0, 0, 1, 1);
+  }
 }
 
 /* Imagen de fondo del reverso, con velo azul marino */
@@ -168,7 +179,7 @@
   z-index: 2;
 }
 
-@media (hover: hover) {
+@media (hover: hover) and (min-width: 640px) {
   #comunidades .com-card:hover .com-inner {
     transform: rotateY(180deg);
   }
@@ -215,4 +226,158 @@
    ---------------------------- */
 #comunidades-grid {
   scroll-margin-top: 6rem;
+}
+
+/* ==========================================================================
+   MÓVIL (< 640px): slider apilado
+   ========================================================================== */
+@media (max-width: 639px) {
+  #comunidades-grid[data-stack] {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    padding-bottom: 0.25rem;
+    touch-action: pan-y;
+    user-select: none;
+    -webkit-user-select: none;
+  }
+
+  #comunidades-grid[data-stack] a {
+    -webkit-user-drag: none;
+  }
+
+  #comunidades-grid[data-stack] > .com-card {
+    grid-area: 1 / 1;
+    width: 80%;
+    justify-self: center;
+    transition: transform 0.55s cubic-bezier(0.4, 0.2, 0.2, 1), opacity 0.55s ease;
+    will-change: transform, opacity;
+  }
+
+  #comunidades-grid[data-stack] > .com-card.visible {
+    animation: none;
+  }
+
+  #comunidades-grid[data-stack] > .com-card.visible[data-pos="0"] {
+    transform: none;
+    opacity: 1;
+    z-index: 3;
+  }
+
+  #comunidades-grid[data-stack] > .com-card.visible[data-pos="1"] {
+    transform: translateX(17%) scale(0.86);
+    opacity: 0.5;
+    z-index: 2;
+  }
+
+  #comunidades-grid[data-stack] > .com-card.visible[data-pos="2"] {
+    transform: translateX(-17%) scale(0.86);
+    opacity: 0.5;
+    z-index: 2;
+  }
+
+  #comunidades .com-face {
+    border-color: var(--color-steel, #263D50) !important;
+  }
+
+  /* Puntos de navegación */
+  #comunidades .com-nav {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 1rem;
+    margin-top: 1rem;
+  }
+
+  /* Flechas */
+  #comunidades .com-arrow {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 2rem;
+    height: 1.5rem;
+    padding: 0;
+    margin-inline: 0.5rem;
+    border: 1px solid rgba(38, 61, 80, 0.22);
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: var(--color-steel, #263D50);
+    cursor: pointer;
+  }
+  #comunidades .com-arrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  #comunidades .com-arrow[data-com-prev]::before { transform: translateX(2px) rotate(-135deg); }
+  #comunidades .com-arrow[data-com-next]::before { transform: translateX(-2px) rotate(45deg); }
+
+  /* Área táctil ampliada */
+  #comunidades .com-arrow::after {
+    content: "";
+    position: absolute;
+    inset: -10px;
+  }
+
+  #comunidades .com-arrow > * { display: none; }
+
+  #comunidades .com-arrow:focus-visible {
+    outline: 2px solid var(--color-construction, #F47721);
+    outline-offset: 2px;
+  }
+
+  #comunidades .com-dots {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+  }
+
+  #comunidades .com-dots button {
+    position: relative;
+    width: 0.5rem;
+    height: 0.5rem;
+    padding: 0;
+    border: 0;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    cursor: pointer;
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  #comunidades .com-dots button::before {
+    content: "";
+    position: absolute;
+    inset: -10px -6px;
+  }
+
+  #comunidades .com-dots button.is-active {
+    width: 1.5rem;
+    background: var(--color-construction, #F47721);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #comunidades-grid[data-stack] > .com-card {
+    transition: none;
+  }
+}
+/* ----------------------------------
+   Móvil: botones
+   ---------------------------------- */
+@media (max-width: 639px) {
+  #comunidades a[href="#comunidades-grid"],
+  #comunidades .com-back .card-action a {
+    min-height: 0 !important;
+    padding: 0.5rem 0.875rem !important;
+    font-size: 0.75rem !important;
+    line-height: 1.25 !important;
+    gap: 0.375rem !important;
+  }
+
+  #comunidades a[href="#comunidades-grid"] svg,
+  #comunidades .com-back .card-action a svg {
+    width: 0.875rem !important;
+    height: 0.875rem !important;
+  }
 }

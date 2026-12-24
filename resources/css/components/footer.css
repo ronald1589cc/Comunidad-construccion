@@ -97,11 +97,6 @@
   height: 17px;
 }
 
-.footer-social:hover {
-  background: var(--footer-orange);
-  transform: translateY(-2px);
-}
-
 /* ---------- Columnas ---------- */
 .footer-col {
   position: relative;
@@ -161,7 +156,7 @@
   gap: 0.55rem 1.25rem;
 }
 
-@media (max-width: 480px) {
+@media (max-width: 340px) {
   .footer-list--cols {
     grid-template-columns: 1fr;
   }
@@ -173,7 +168,34 @@
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-.footer-link:hover {
+/* ---------- Interacciones ---------- */
+.footer-social,
+.footer-link,
+.footer-toggle {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Con mouse: hover */
+@media (hover: hover) and (pointer: fine) {
+  .footer-social:hover {
+    background: var(--footer-orange);
+    transform: translateY(-2px);
+  }
+
+  .footer-link:hover {
+    color: var(--footer-orange);
+    transform: translateX(3px);
+  }
+}
+
+/* Táctil: la misma animación al tocar (la clase la pone el script) */
+.footer-social.is-tap {
+  background: var(--footer-orange);
+  transform: translateY(-2px);
+}
+
+.footer-link.is-tap {
+  color: var(--footer-orange);
   transform: translateX(3px);
 }
 
@@ -212,13 +234,153 @@
   border-top: 1px solid rgba(255, 255, 255, 0.1);
 }
 
+/* ---------- Desplegables y aviso ---------- */
+.footer-panel {
+  grid-column: 1 / -1;
+}
+
+.footer-toggle {
+  text-align: left;
+}
+
+.footer-note-short {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .footer-toggle {
+    pointer-events: none;
+  }
+}
+
+/* ---------- Solo móvil ---------- */
+@media (max-width: 767px) {
+  .footer-main {
+    padding: 2.25rem 1.25rem 1.5rem;
+  }
+
+  .footer-tab {
+    display: none;
+  }
+
+  .footer-grid {
+    gap: 0;
+  }
+
+  .footer-brand {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-bottom: 1.5rem;
+    text-align: center;
+  }
+
+  .footer-logo {
+    max-width: 200px;
+  }
+
+  .footer-socials {
+    justify-content: center;
+  }
+
+  .footer-social {
+    width: 44px;
+    height: 44px;
+  }
+
+  .footer-col {
+    column-gap: 0.75rem;
+  }
+
+  .footer-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    width: 100%;
+    min-height: 52px;
+    cursor: pointer;
+  }
+
+  .footer-toggle:focus-visible {
+    outline: 2px solid var(--footer-orange);
+    outline-offset: -2px;
+  }
+
+  .footer-toggle::after {
+    content: "";
+    width: 8px;
+    height: 8px;
+    margin-right: 0.35rem;
+    border-right: 2px solid var(--footer-orange);
+    border-bottom: 2px solid var(--footer-orange);
+    transform: rotate(45deg);
+    transition: transform 0.3s ease;
+  }
+
+  .footer-col.is-open > .footer-toggle::after {
+    transform: rotate(225deg);
+  }
+
+  .footer-panel {
+    display: grid;
+    grid-template-rows: 1fr;
+  }
+
+  .footer-panel > .footer-list {
+    min-height: 0;
+    margin: 0;
+    padding-left: calc(24px + 0.75rem);
+    overflow: hidden;
+    gap: 0 1rem;
+  }
+
+  .footer-panel .footer-link {
+    padding: 0.15rem 0;
+  }
+
+  .is-js .footer-panel {
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition: grid-template-rows 0.3s ease, visibility 0.3s;
+  }
+
+  .is-js .is-open > .footer-panel {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  .is-js .is-open > .footer-panel > .footer-list {
+    padding-bottom: 0.75rem;
+  }
+
+  .footer-bottom {
+    padding: 1rem 1.25rem;
+    text-align: center;
+  }
+
+  .footer-note-short {
+    display: inline;
+  }
+
+  .footer-note-full {
+    display: none;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .footer-link,
   .footer-social {
     transition: color 0.3s ease, background-color 0.3s ease;
   }
   .footer-link:hover,
-  .footer-social:hover {
+  .footer-social:hover,
+  .footer-link.is-tap,
+  .footer-social.is-tap {
     transform: none;
+  }
+
+  .is-js .footer-panel,
+  .footer-toggle::after {
+    transition: none !important;
   }
 }

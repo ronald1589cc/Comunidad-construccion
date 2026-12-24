@@ -14,7 +14,6 @@
   #faq .faq-col-info { order: 2; }
 }
 
-/* Icono cuadrado a la izquierda de cada pregunta */
 #faq .faq-icon-box {
   width: 36px;
   height: 36px;
@@ -28,14 +27,13 @@
   background-color: var(--color-construction, #F47721);
 }
 
-/* Imagen con esquinas redondeadas y mordida circular abajo a la derecha */
+/* Imagen */
 #faq .faq-visual-wrap {
   position: relative;
   width: 100%;
   max-width: 440px;
 }
 
-/* Redondea las puntas donde la mordida toca los bordes (~5px) */
 #faq .faq-visual-round {
   filter: url(#faq-round);
 }
@@ -56,7 +54,6 @@
   display: block;
 }
 
-/* Ficha circular naranja dentro de la mordida. */
 #faq .faq-float {
   position: absolute;
   right: -12px;
@@ -88,7 +85,6 @@
   #faq .faq-float { animation: none; }
 }
 
-/* Ficha: bordes rectos, corner naranja compacto */
 #faq .faq-item {
   position: relative;
   background-color: #FFFFFF;
@@ -112,7 +108,6 @@
   box-shadow: 0 10px 24px -10px rgba(244, 119, 33, 0.25);
 }
 
-/* Barra naranja lateral cuando la pregunta está abierta */
 #faq .faq-item::before {
   content: "";
   position: absolute;
@@ -131,7 +126,6 @@
   transform: scaleY(1);
 }
 
-/* Caja del chevron: cuadrada, se rellena de naranja al abrir */
 #faq .faq-chevron-box {
   width: 28px;
   height: 28px;
@@ -181,4 +175,303 @@
   #faq .faq-item::before {
     transition: none;
   }
+}
+
+/* ==========================================================================
+   RESPONSIVO (< 1024px): tarjeta paso a paso
+   una sola pregunta visible en tarjeta, botones
+   Anterior / Siguiente e indicadores de progreso.
+   ========================================================================== */
+#faq .faq-count,
+#faq .faq-pager-nav,
+#faq .faq-dots {
+  display: none;
+}
+
+@keyframes faq-pager-in {
+  from { opacity: 0; transform: translateY(-6px); }
+}
+
+@keyframes faq-float-sm {
+  50% { transform: translateY(-4px); }
+}
+
+@media (max-width: 1023.98px) {
+
+  /* --- Sección y encabezado --- */
+  #faq {
+    padding: 40px 16px;
+  }
+
+  #faq .faq-layout {
+    gap: 24px;
+  }
+
+  #faq .faq-col-info > span {
+    margin-bottom: 10px;
+    padding: 3px 12px;
+    font-size: 0.6875rem;
+  }
+
+  #faq #faq-title {
+    font-size: clamp(1.5rem, 6.5vw, 2rem);
+    line-height: 1.15;
+  }
+
+  /* --- Imagen y tarjeta --- */
+  #faq .faq-visual-wrap,
+  #faq .faq-col-list {
+    max-width: 420px;
+  }
+
+  #faq .faq-col-list {
+    width: 100%;
+    margin-inline: auto;
+  }
+
+  #faq .faq-visual-wrap {
+    margin-top: 16px;
+  }
+
+  #faq .faq-visual {
+    aspect-ratio: 2 / 1;
+    -webkit-mask: radial-gradient(circle 40px at 100% 100%, transparent 39px, #000 40px);
+    mask: radial-gradient(circle 40px at 100% 100%, transparent 39px, #000 40px);
+  }
+
+  #faq .faq-float {
+    width: 44px;
+    height: 44px;
+    right: -8px;
+    bottom: -8px;
+    box-shadow: 0 10px 22px -10px rgba(38, 61, 80, 0.55);
+    animation-name: faq-float-sm;
+  }
+
+  #faq .faq-float svg {
+    width: 22px;
+    height: 22px;
+    stroke-width: 3.2;
+  }
+
+  /* --- Tarjetas apiladas en una celda --- */
+  #faq #faq-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  #faq .faq-item {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    border-top: 3px solid var(--color-construction, #F47721);
+  }
+
+  #faq .faq-item:not(.is-current) {
+    visibility: hidden;
+  }
+
+  #faq .faq-item.is-current {
+    animation: faq-pager-in 0.4s;
+  }
+
+  #faq .faq-item:hover {
+    border-color: rgba(38, 61, 80, 0.28);
+    border-top-color: var(--color-construction, #F47721);
+    box-shadow: none;
+  }
+
+  #faq .faq-item::before,
+  #faq .faq-item .blueprint-corner,
+  #faq .faq-chevron-box {
+    display: none;
+  }
+
+  #faq .faq-toggle {
+    flex-wrap: wrap;
+    gap: 12px 0;
+    padding: 16px 16px 0;
+    cursor: default;
+    pointer-events: none;
+  }
+
+  #faq .faq-icon-box {
+    width: 32px;
+    height: 32px;
+    margin-right: auto;
+  }
+
+  #faq .faq-item:hover .faq-icon-box {
+    background-color: var(--color-steel, #263D50);
+  }
+
+  #faq .faq-item.is-open .faq-icon-box {
+    background-color: var(--color-construction, #F47721);
+  }
+
+  #faq .faq-count {
+    display: block;
+    position: absolute;
+    top: 25px;
+    right: 16px;
+    font-family: var(--font-heading, inherit);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    line-height: normal;
+    letter-spacing: 0.04em;
+    color: #B84E08;
+  }
+
+  /* --- Pregunta y respuesta --- */
+  #faq .faq-q {
+    flex: 1 1 100%;
+    text-align: center;
+    text-wrap: balance;
+    font-family: var(--font-heading, inherit);
+    font-weight: 700;
+    font-size: 0.9375rem;
+    line-height: 1.35;
+  }
+
+  #faq .faq-answer {
+    grid-template-rows: 1fr;
+    visibility: inherit;
+    transition: none;
+  }
+
+  #faq .faq-answer-inner p {
+    padding: 10px 18px 0;
+    font-size: 0.8125rem;
+    line-height: 1.6;
+    text-align: center;
+    text-wrap: pretty;
+  }
+
+  /* --- Botones Anterior / Siguiente --- */
+  #faq .faq-pager-nav {
+    display: flex;
+    gap: 10px;
+    margin-top: auto;
+    padding: 14px;
+  }
+
+  #faq .faq-nav-btn {
+    flex: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    min-height: 38px;
+    padding: 8px 12px;
+    font-family: inherit;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    line-height: 1.2;
+    color: var(--color-steel, #263D50);
+    background: #FFFFFF;
+    border: 1px solid var(--color-steel, #263D50);
+    cursor: pointer;
+    transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+  }
+
+  #faq .faq-nav-prev:active {
+    border-color: var(--color-construction, #F47721);
+    color: #B84E08;
+  }
+
+  #faq .faq-nav-next {
+    color: #FFFFFF;
+    background-color: var(--color-steel, #263D50);
+    border-bottom: 3px solid var(--color-construction, #F47721);
+  }
+
+  #faq .faq-nav-next:active {
+    background-color: #1B2B39;
+    transform: translateX(3px);
+  }
+
+  #faq .faq-nav-btn:focus-visible,
+  #faq .faq-dot:focus-visible {
+    outline: 2px solid var(--color-construction, #F47721);
+    outline-offset: 2px;
+  }
+
+  /* --- Indicadores de progreso --- */
+  #faq .faq-dots {
+    display: flex;
+    justify-content: center;
+    margin-top: 8px;
+  }
+
+  #faq .faq-dot {
+    width: 26px;
+    height: 26px;
+    display: grid;
+    place-items: center;
+    cursor: pointer;
+  }
+
+  #faq .faq-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 4px;
+    background-color: #B9C3CC;
+    transition: width 0.35s ease, background-color 0.35s ease;
+  }
+
+  #faq .faq-dot.is-active::before {
+    width: 22px;
+    background-color: var(--color-construction, #F47721);
+  }
+}
+
+@media (min-width: 640px) and (max-width: 1023.98px) {
+  #faq .faq-visual-wrap,
+  #faq .faq-col-list { max-width: 480px; }
+  #faq .faq-q { font-size: 1rem; }
+  #faq .faq-answer-inner p { font-size: 0.875rem; }
+}
+
+@media (max-width: 1023.98px) and (prefers-reduced-motion: reduce) {
+  #faq .faq-item.is-current { animation: none; }
+  #faq .faq-nav-btn,
+  #faq .faq-dot::before { transition: none; }
+}
+
+@media (max-width: 1023.98px) and (prefers-reduced-motion: no-preference) {
+  #faq .faq-item.is-current {
+    animation: faq-pager-in 0.4s, faq-card-hover 0.6s 0.2s both;
+  }
+
+  #faq .faq-item.is-current .faq-icon-box {
+    animation: faq-icon-hover 0.6s 0.2s backwards;
+  }
+
+  #faq[data-faq-dir="next"] .faq-item.is-current .faq-nav-next {
+    animation: faq-next-hover 0.7s 0.3s;
+  }
+
+  #faq[data-faq-dir="prev"] .faq-item.is-current .faq-nav-prev {
+    animation: faq-prev-hover 0.7s 0.3s;
+  }
+}
+
+@keyframes faq-card-hover {
+  to {
+    border-color: var(--color-construction, #F47721);
+    box-shadow: 0 10px 24px -10px rgba(244, 119, 33, 0.25);
+  }
+}
+
+@keyframes faq-icon-hover {
+  from { background-color: var(--color-steel, #263D50); }
+}
+
+@keyframes faq-next-hover {
+  50% { background-color: #1B2B39; transform: translateX(3px); }
+}
+
+@keyframes faq-prev-hover {
+  50% { border-color: var(--color-construction, #F47721); color: #B84E08; }
 }

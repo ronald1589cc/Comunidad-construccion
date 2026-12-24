@@ -9,32 +9,22 @@
   color: #F47721;
 }
 
-/* Número: cuadrado naranja; en hover de la ficha pasa a azul marino */
+/* --------------------------------------------------------------------------
+   Base (sin hover): transiciones y posiciones
+   -------------------------------------------------------------------------- */
+
+/* Número: cuadrado naranja */
 #como-funciona .step-num {
-  transition: background-color 0.35s ease;
+  position: relative;
+  transition: background-color 0.35s ease, transform 0.15s ease;
 }
 
-#como-funciona .metric-card-interactive:hover .step-num {
-  background-color: var(--color-steel, #263D50);
-  color: #FFFFFF !important;
-}
-
-/* Flecha lateral: tenue en reposo, se desplaza y se oscurece en hover */
 #como-funciona .step-chevron {
   color: rgba(38, 61, 80, 0.35);
   transition: color 0.3s ease, transform 0.3s ease;
 }
 
-#como-funciona .metric-card-interactive:hover .step-chevron {
-  color: var(--color-steel, #263D50);
-  transform: translateX(3px);
-}
-
-/* Número → ícono en hover (dentro del cuadro numerado) */
-#como-funciona .step-num {
-  position: relative;
-}
-
+/* Número → ícono (dentro del cuadro numerado) */
 #como-funciona .step-num-text {
   transition: opacity 0.25s ease, transform 0.3s ease;
 }
@@ -53,12 +43,219 @@
   pointer-events: none;
 }
 
-#como-funciona .metric-card-interactive:hover .step-num-text {
+/* --------------------------------------------------------------------------
+   Hover: SOLO dispositivos con puntero fino
+   -------------------------------------------------------------------------- */
+@media (hover: hover) and (pointer: fine) {
+  #como-funciona .metric-card-interactive:hover .step-num {
+    background-color: var(--color-steel, #263D50);
+    color: #FFFFFF !important;
+  }
+
+  #como-funciona .metric-card-interactive:hover .step-chevron {
+    color: var(--color-steel, #263D50);
+    transform: translateX(3px);
+  }
+
+  #como-funciona .metric-card-interactive:hover .step-num-text {
+    opacity: 0;
+    transform: scale(0.5);
+  }
+
+  #como-funciona .metric-card-interactive:hover .step-num-icon {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   MÓVIL / TABLET: fila de pasos + panel único con pico + autoavance
+   -------------------------------------------------------------------------- */
+
+/* Pestaña (paso) */
+#como-funciona .paso-tab {
+  cursor: pointer;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+#como-funciona .paso-tab:active .step-num {
+  transform: scale(0.92);
+}
+
+#como-funciona .paso-tab:focus-visible {
+  outline: 2px solid #F47721;
+  outline-offset: 2px;
+}
+
+#como-funciona .paso-tab.is-active {
+  box-shadow: inset 0 0 0 1.5px #F47721;
+}
+
+#como-funciona .paso-tab.is-active .step-num {
+  background-color: var(--color-steel, #263D50);
+  color: #FFFFFF !important;
+}
+
+#como-funciona .paso-tab.is-active .step-num-text {
   opacity: 0;
   transform: scale(0.5);
 }
 
-#como-funciona .metric-card-interactive:hover .step-num-icon {
+#como-funciona .paso-tab.is-active .step-num-icon {
   opacity: 1;
   transform: none;
+}
+
+/* Panel único */
+#como-funciona .paso-panel {
+  --paso-bg: #FFFFFF;
+  --paso-line: rgba(38, 61, 80, 0.2);
+}
+
+/* Pico que apunta al paso activo */
+#como-funciona .paso-beak {
+  position: absolute;
+  top: -6px;
+  left: var(--beak-x, 28px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--paso-bg);
+  border-top: 1px solid var(--paso-line);
+  border-left: 1px solid var(--paso-line);
+  transform: rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+#como-funciona .paso-m.is-ready .paso-beak {
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* Barra de progreso del autoavance */
+#como-funciona .paso-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(38, 61, 80, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+#como-funciona .paso-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: #F47721;
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+#como-funciona .paso-bar > span.is-run {
+  animation: paso-fill var(--paso-ms, 5000ms) linear forwards;
+}
+
+#como-funciona .paso-m.is-paused .paso-bar > span {
+  animation-play-state: paused;
+}
+
+@keyframes paso-fill {
+  to { transform: scaleX(1); }
+}
+
+/* Contenido */
+#como-funciona .paso-stack {
+  display: grid;
+}
+
+#como-funciona .paso-body {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+#como-funciona .paso-body.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: paso-in-next 0.4s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+#como-funciona .paso-m[data-dir="prev"] .paso-body.is-active {
+  animation-name: paso-in-prev;
+}
+
+@keyframes paso-in-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes paso-in-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* Botones Anterior / Siguiente */
+#como-funciona .paso-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+
+#como-funciona .paso-nav-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-steel, #263D50);
+  background: #FFFFFF;
+  border: 1px solid var(--color-steel, #263D50);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+#como-funciona .paso-nav-prev:active {
+  border-color: #F47721;
+  color: #B84E08;
+}
+
+#como-funciona .paso-nav-next {
+  color: #FFFFFF;
+  background-color: var(--color-steel, #263D50);
+  border-bottom: 3px solid #F47721;
+}
+
+#como-funciona .paso-nav-next:active {
+  background-color: #1B2B39;
+  transform: translateX(3px);
+}
+
+#como-funciona .paso-nav-btn:focus-visible {
+  outline: 2px solid #F47721;
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #como-funciona .paso-bar {
+    display: none;
+  }
+
+  #como-funciona .paso-body.is-active {
+    animation: none;
+  }
+
+  #como-funciona .paso-m.is-ready .paso-beak,
+  #como-funciona .paso-nav-btn {
+    transition: none;
+  }
 }

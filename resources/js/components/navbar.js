@@ -11,10 +11,19 @@ export function initNavbar() {
     const navbar = document.querySelector('.nav-fixed');
 
     // 1. Cerrar menú móvil
+    function resetMobileCommunities() {
+        const toggle = document.getElementById('mobile-communities-toggle');
+        const submenu = document.getElementById('mobile-communities-submenu');
+        if (!toggle || !submenu) return;
+        submenu.classList.add('hidden');
+        const icon = toggle.querySelector('svg, i');
+        if (icon) icon.style.transform = '';
+    }
     function closeMobileMenu() {
         if (mobileMenu && mobileMenuBtn) {
             mobileMenu.classList.add('hidden');
             mobileMenuBtn.setAttribute('aria-expanded', 'false');
+            resetMobileCommunities(); // <- NUEVO
             if (navbar && window.scrollY <= 20) {
                 navbar.classList.remove('nav-scrolled');
             }
@@ -27,6 +36,7 @@ export function initNavbar() {
         mobileMenuBtn.addEventListener('click', () => {
             const isHidden = mobileMenu.classList.toggle('hidden');
             mobileMenuBtn.setAttribute('aria-expanded', String(!isHidden));
+            if (isHidden) resetMobileCommunities(); // <- NUEVO
             if (navbar) {
                 if (!isHidden) {
                     navbar.classList.add('nav-scrolled');

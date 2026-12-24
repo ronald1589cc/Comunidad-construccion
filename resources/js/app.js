@@ -13,6 +13,7 @@ import { createIcons, icons } from 'lucide';
 
 // 1. Componentes Globales (resources/views/components/)
 import { initNavbar } from './components/navbar';
+import { initFooter } from './components/footer';
 
 // 2. Páginas: Home (resources/views/pages/home/)
 import { initHero } from './pages/home/hero';
@@ -76,6 +77,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
     // 2. Componentes globales
     initNavbar();
+    initFooter();
 
     // 3. Páginas: Home
     initHero();

@@ -11,6 +11,7 @@
 }
 
 #cta-final .banner-card {
+  -webkit-tap-highlight-color: transparent;
   position: relative;
   display: flex;
   flex-direction: column;
@@ -36,7 +37,13 @@
   transition: width 0.45s ease;
 }
 
-#cta-final .banner-card:hover::before {
+@media (hover: hover) and (pointer: fine) {
+  #cta-final .banner-card:hover::before {
+    width: 100%;
+  }
+}
+
+#cta-final .banner-card.is-tap::before {
   width: 100%;
 }
 
@@ -87,8 +94,18 @@
               transform 0.3s ease, box-shadow 0.3s ease;
 }
 
-#cta-final .banner-card:hover .banner-icon,
-#cta-final .banner-icon:hover {
+@media (hover: hover) and (pointer: fine) {
+  #cta-final .banner-card:hover .banner-icon,
+  #cta-final .banner-icon:hover {
+    background: var(--color-construction, #F47721);
+    border-color: var(--color-construction, #F47721);
+    color: #FFFFFF;
+    transform: translateY(-3px);
+    box-shadow: 0 14px 28px -12px rgba(244, 119, 33, 0.55);
+  }
+}
+
+#cta-final .banner-card.is-tap .banner-icon {
   background: var(--color-construction, #F47721);
   border-color: var(--color-construction, #F47721);
   color: #FFFFFF;
@@ -102,6 +119,7 @@
   }
 
   #cta-final .banner-card:hover .banner-icon,
+  #cta-final .banner-card.is-tap .banner-icon,
   #cta-final .banner-icon:hover {
     transform: none;
   }
@@ -118,7 +136,6 @@
   }
 }
 
-/* Esquina naraja pequeña superior derecha */
 #cta-final .banner-card .blueprint-corner {
   position: absolute;
   top: 14px;
@@ -186,7 +203,6 @@
   box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
 }
 
-/* Patrón de puntos que se desvanece hacia abajo */
 #cta-final .ia-card::after {
   content: "";
   position: absolute;
@@ -223,4 +239,119 @@
     linear-gradient(120deg, #FFFFFF 55%, rgba(233, 236, 239, 0.7));
   border: 1px solid rgba(38, 61, 80, 0.18);
   box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}
+
+/* ==========================================================================
+   RESPONSIVO (< 1024px): carrusel, imagen arriba y botones más bajos
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  #cta-final .banner-card { flex-direction: column; min-height: 0; }
+  #cta-final .banner-media {
+    order: -1;
+    flex: 0 0 auto;
+    align-self: stretch;
+    height: clamp(140px, 30vw, 200px);
+  }
+  #cta-final .banner-media img {
+    position: static;
+    object-position: center;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+  #cta-final .banner-body { align-items: flex-start; padding: 1.25rem; }
+
+  #cta-final .cta-card { background-color: #FFFFFF; }
+
+  #cta-final .banner-content p { margin-bottom: 0; }
+  #cta-final .banner-content a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 0;
+    height: 2.25rem;
+    margin-top: 0.875rem;
+    padding: 0 1.25rem;
+    font-size: 0.8125rem;
+    line-height: 1;
+  }
+
+  #cta-final .cd-viewport { max-width: 36rem; margin-inline: auto; }
+  #cta-final .cd-viewport.is-carousel {
+    overflow: clip;
+    padding: 0.25rem 0 1.25rem;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  #cta-final .is-carousel .cd-track { display: grid; }
+  #cta-final .is-carousel .banner-card {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: 86%;
+    min-width: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease !important;
+    transition-delay: 0s !important;
+  }
+  #cta-final .is-carousel .banner-card.is-active {
+    z-index: 3;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  #cta-final .is-carousel .banner-card.is-prev,
+  #cta-final .is-carousel .banner-card.is-next {
+    z-index: 1;
+    opacity: 1 !important;
+    filter: brightness(0.9);
+    cursor: pointer;
+  }
+  #cta-final .is-carousel .banner-card.is-prev { transform: translateX(-13%) scale(0.86) !important; }
+  #cta-final .is-carousel .banner-card.is-next { transform: translateX(13%) scale(0.86) !important; }
+
+  /* Flechas e indicadores */
+  #cta-final .cd-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  #cta-final .cd-controls button {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2.5rem;
+    cursor: pointer;
+  }
+  #cta-final .cd-controls .cd-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: 0.5rem;
+    border: 1px solid rgba(38, 61, 80, 0.22);
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: var(--color-steel, #263D50);
+  }
+  #cta-final .cd-arrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+  #cta-final .cd-arrow--prev::before { transform: translateX(2px) rotate(-135deg); }
+  #cta-final .cd-arrow--next::before { transform: translateX(-2px) rotate(45deg); }
+  #cta-final .cd-dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+  #cta-final .cd-dot[aria-current="true"]::before {
+    width: 1.5rem;
+    background: var(--color-construction, #F47721);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #cta-final .is-carousel .banner-card { transition: none !important; }
 }

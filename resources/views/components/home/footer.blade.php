@@ -44,35 +44,41 @@
             <!-- -- Contacto -- -->
             <div class="footer-col">
                 <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="1.5"/><path d="M2.5 6.5l9.5 7 9.5-7M2.5 18.5l7-6M21.5 18.5l-7-6"/></svg>
-                <p class="footer-title font-semibold text-sm uppercase tracking-wider text-white">Contacto</p>
-                <ul class="footer-list text-sm">
-                    <li><a href="mailto:comunidad@bancodelaconstruccion.com" class="footer-link text-concrete/90 hover:text-construction break-all">comunidad@bancodelaconstruccion.com</a></li>
-                    <li><a href="https://wa.me/51935447658" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90 hover:text-construction">+51 935 447 658</a></li>
-                    <li><a href="https://www.linkedin.com/in/robertochavezporras/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90 hover:text-construction">Roberto Chávez</a></li>
-                </ul>
+                <button type="button" class="footer-title footer-toggle font-semibold text-sm uppercase tracking-wider text-white" aria-expanded="false" aria-controls="footer-panel-contacto">Contacto</button>
+                <div class="footer-panel" id="footer-panel-contacto">
+                    <ul class="footer-list text-sm">
+                        <li><a href="mailto:comunidad@bancodelaconstruccion.com" class="footer-link text-concrete/90 break-all">comunidad@bancodelaconstruccion.com</a></li>
+                        <li><a href="https://wa.me/51935447658" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">+51 935 447 658</a></li>
+                        <li><a href="https://www.linkedin.com/in/robertochavezporras/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">Roberto Chávez</a></li>
+                    </ul>
+                </div>
             </div>
 
             <!-- -- Comunidades -- -->
             <div class="footer-col">
                 <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><circle cx="12" cy="8" r="3.2"/><circle cx="5" cy="10" r="2.1"/><circle cx="19" cy="10" r="2.1"/><path d="M6.5 19.5c0-3.2 2.4-5.2 5.5-5.2s5.5 2 5.5 5.2M1.5 18c0-2 1.5-3.4 3.5-3.4M22.5 18c0-2-1.5-3.4-3.5-3.4"/></svg>
-                <p class="footer-title font-semibold text-sm uppercase tracking-wider text-white">Comunidades</p>
-                <ul class="footer-list text-sm">
-                    <li><a href="{{ route('comunidades.consorcios') }}" class="footer-link text-concrete/90 hover:text-construction">Consorcios para Licitaciones</a></li>
-                    <li><a href="{{ route('comunidades.plantel-profesional') }}" class="footer-link text-concrete/90 hover:text-construction">Plantel Profesional Técnico</a></li>
-                    <li><a href="{{ route('comunidades.proveedores') }}" class="footer-link text-concrete/90 hover:text-construction">Proveedores: Materiales, Bienes y Servicios</a></li>
-                    <li><a href="https://bancodelaconstruccion.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90 hover:text-construction">Banco de la Construcción</a></li>
-                </ul>
+                <button type="button" class="footer-title footer-toggle font-semibold text-sm uppercase tracking-wider text-white" aria-expanded="false" aria-controls="footer-panel-comunidades">Comunidades</button>
+                <div class="footer-panel" id="footer-panel-comunidades">
+                    <ul class="footer-list text-sm">
+                        <li><a href="{{ route('comunidades.consorcios') }}" class="footer-link text-concrete/90">Consorcios para Licitaciones</a></li>
+                        <li><a href="{{ route('comunidades.plantel-profesional') }}" class="footer-link text-concrete/90">Plantel Profesional Técnico</a></li>
+                        <li><a href="{{ route('comunidades.proveedores') }}" class="footer-link text-concrete/90">Proveedores: Materiales, Bienes y Servicios</a></li>
+                        <li><a href="https://bancodelaconstruccion.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">Banco de la Construcción</a></li>
+                    </ul>
+                </div>
             </div>
 
             <!-- -- Enlaces -- -->
             <div class="footer-col">
                 <svg class="footer-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/></svg>
-                <p class="footer-title font-semibold text-sm uppercase tracking-wider text-white">Enlaces</p>
-                <ul class="footer-list footer-list--cols text-sm">
-                    @foreach ($enlaces as [$texto, $id])
-                        <li><a href="{{ $anchor($id) }}" class="footer-link text-concrete/90 hover:text-construction">{{ $texto }}</a></li>
-                    @endforeach
-                </ul>
+                <button type="button" class="footer-title footer-toggle font-semibold text-sm uppercase tracking-wider text-white" aria-expanded="false" aria-controls="footer-panel-enlaces">Enlaces</button>
+                <div class="footer-panel" id="footer-panel-enlaces">
+                    <ul class="footer-list footer-list--cols text-sm">
+                        @foreach ($enlaces as [$texto, $id])
+                            <li><a href="{{ $anchor($id) }}" class="footer-link text-concrete/90">{{ $texto }}</a></li>
+                        @endforeach
+                    </ul>
+                </div>
             </div>
         </div>
 
@@ -90,7 +96,8 @@
             </div>
 
             <p class="footer-note text-xs text-concrete/70 leading-relaxed">
-                La comunidad facilita conexiones y oportunidades, pero no garantiza contratos, empleos, adjudicaciones, asociaciones ni resultados comerciales. Cada usuario es responsable de evaluar a terceros antes de establecer acuerdos.
+                <span class="footer-note-short">Facilitamos conexiones, sin garantizar contratos, empleos ni resultados. Evalúa a terceros antes de acordar.</span>
+                <span class="footer-note-full">La comunidad facilita conexiones y oportunidades, pero no garantiza contratos, empleos, adjudicaciones, asociaciones ni resultados comerciales. Cada usuario es responsable de evaluar a terceros antes de establecer acuerdos.</span>
             </p>
         </div>
     </div>

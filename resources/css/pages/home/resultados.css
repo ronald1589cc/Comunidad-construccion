@@ -40,12 +40,6 @@
   box-sizing: border-box;
 }
 
-.metric-card-interactive:hover {
-  background-color: var(--color-construction, #F47721) !important;
-  border-color: var(--color-construction, #F47721) !important;
-  box-shadow: 0 16px 36px -8px rgba(244, 119, 33, 0.28);
-}
-
 .blueprint-corner {
   position: absolute;
   top: 10px;
@@ -58,41 +52,10 @@
   pointer-events: none;
 }
 
-.metric-card-interactive:hover .blueprint-corner {
-  border-color: var(--color-steel, #263D50) !important;
-}
-
 .metric-card-interactive .card-num {
   color: var(--color-construction, #F47721);
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), color 0.3s ease;
   display: inline-block;
-}
-
-.metric-card-interactive:hover .card-num {
-  transform: translateX(12px) !important;
-  color: var(--color-steel, #263D50) !important;
-}
-
-.metric-card-interactive:hover h1,
-.metric-card-interactive:hover h2,
-.metric-card-interactive:hover h3,
-.metric-card-interactive:hover h4,
-.metric-card-interactive:hover p,
-.metric-card-interactive:hover a,
-.metric-card-interactive:hover span:not(.card-num) {
-  color: var(--color-steel, #263D50) !important;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .slide-card-left {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-    animation: none !important;
-  }
-  .metric-card-interactive:hover .card-num {
-    transform: none !important;
-  }
 }
 
 .metric-card-interactive::after {
@@ -109,8 +72,48 @@
   pointer-events: none;
 }
 
-.metric-card-interactive:hover::after {
-  transform: scaleX(1);
+/* Hover solo en dispositivos con mouse (en táctil se quedaba pegado tras el toque) */
+@media (hover: hover) and (pointer: fine) {
+  .metric-card-interactive:hover {
+    background-color: var(--color-construction, #F47721) !important;
+    border-color: var(--color-construction, #F47721) !important;
+    box-shadow: 0 16px 36px -8px rgba(244, 119, 33, 0.28);
+  }
+
+  .metric-card-interactive:hover .blueprint-corner {
+    border-color: var(--color-steel, #263D50) !important;
+  }
+
+  .metric-card-interactive:hover .card-num {
+    transform: translateX(12px) !important;
+    color: var(--color-steel, #263D50) !important;
+  }
+
+  .metric-card-interactive:hover h1,
+  .metric-card-interactive:hover h2,
+  .metric-card-interactive:hover h3,
+  .metric-card-interactive:hover h4,
+  .metric-card-interactive:hover p,
+  .metric-card-interactive:hover a,
+  .metric-card-interactive:hover span:not(.card-num) {
+    color: var(--color-steel, #263D50) !important;
+  }
+
+  .metric-card-interactive:hover::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide-card-left {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
+  .metric-card-interactive:hover .card-num {
+    transform: none !important;
+  }
 }
 
 .metric-value {
@@ -178,6 +181,16 @@
   padding-left: 0;
 }
 
+/* Móvil/tablet (2 columnas): alinea las fichas de la columna izquierda */
+@media (max-width: 1023px) {
+  #resultados .res-stat:nth-child(odd) {
+    padding-left: 0;
+  }
+  #resultados .res-stat:nth-child(even) {
+    padding-left: 1rem;
+  }
+}
+
 @media (min-width: 1024px) {
   #resultados .res-stat + .res-stat {
     border-left: 2px solid rgba(38, 61, 80, 0.15);
@@ -193,8 +206,18 @@
   transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-#resultados .res-stat:hover .res-bar {
-  width: 100%;
+/* Barra que se expande: solo con mouse */
+@media (hover: hover) and (pointer: fine) {
+  #resultados .res-stat:hover .res-bar {
+    width: 100%;
+  }
+}
+
+/* feedback al tocar en pantallas táctiles */
+@media (hover: none) {
+  #resultados .res-stat:active .res-bar {
+    width: 100%;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

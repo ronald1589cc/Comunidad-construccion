@@ -17,7 +17,6 @@
   box-sizing: border-box;
   box-shadow: 0 14px 28px -18px rgba(38, 61, 80, 0.35);
   transition: border-color 0.3s ease, box-shadow 0.3s ease;
-  /* Deja espacio si un enlace del footer salta a #privacidad, #terminos o #normas */
   scroll-margin-top: 6rem;
 }
 @media (min-width: 640px) {
@@ -28,12 +27,6 @@
   }
 }
 
-#legal .legal-card:hover {
-  border-color: var(--color-construction, #F47721);
-  box-shadow: 0 14px 30px -12px rgba(244, 119, 33, 0.3);
-}
-
-/* Corner compacto */
 #legal .legal-card .blueprint-corner {
   top: 10px;
   right: 10px;
@@ -42,12 +35,6 @@
   border-top-width: 2px;
   border-right-width: 2px;
   transition: border-color 0.3s ease;
-}
-
-/* Corner azul al hacer hover en la tarjeta */
-#legal .legal-card:hover .blueprint-corner {
-  border-top-color: var(--color-steel, #263D50);
-  border-right-color: var(--color-steel, #263D50);
 }
 
 /* ---------- Ícono circular ---------- */
@@ -72,7 +59,6 @@
   }
 }
 
-/* Fondo actual (azul + borde naranja), aparece con fade al hacer hover */
 #legal .legal-icon::before {
   content: "";
   position: absolute;
@@ -94,7 +80,7 @@
 }
 
 #legal .legal-icon svg {
-  position: relative; /* queda por encima del ::before */
+  position: relative;
   z-index: 1;
   width: 2rem;
   height: 2rem;
@@ -106,17 +92,47 @@
   #legal .legal-icon svg { width: 2.9rem; height: 2.9rem; }
 }
 
-/* ---------- Hover de la tarjeta ---------- */
-#legal .legal-card:hover .legal-icon {
-  transform: scale(1.04);
+/* ---------- Interacciones ---------- */
+#legal .legal-card,
+#legal .legal-tab,
+#legal .legal-card a {
+  -webkit-tap-highlight-color: transparent;
 }
-#legal .legal-card:hover .legal-icon::before {
-  opacity: 1;
+
+/* Con mouse: hover */
+@media (hover: hover) and (pointer: fine) {
+  #legal .legal-card:hover {
+    border-color: var(--color-construction, #F47721);
+    box-shadow: 0 14px 30px -12px rgba(244, 119, 33, 0.3);
+  }
+  #legal .legal-card:hover .blueprint-corner {
+    border-top-color: var(--color-steel, #263D50);
+    border-right-color: var(--color-steel, #263D50);
+  }
+  #legal .legal-card:hover .legal-icon { transform: scale(1.04); }
+  #legal .legal-card:hover .legal-icon::before { opacity: 1; }
+  #legal .legal-card:hover .legal-icon svg {
+    color: #FFB070;
+    filter: drop-shadow(0 0 6px rgba(244, 119, 33, 0.65));
+  }
+  #legal .legal-card a:hover { color: var(--color-construction, #F47721); }
 }
-#legal .legal-card:hover .legal-icon svg {
+
+#legal .legal-card.is-tap {
+  border-color: var(--color-construction, #F47721);
+  box-shadow: 0 14px 30px -12px rgba(244, 119, 33, 0.3);
+}
+#legal .legal-card.is-tap .blueprint-corner {
+  border-top-color: var(--color-steel, #263D50);
+  border-right-color: var(--color-steel, #263D50);
+}
+#legal .legal-card.is-tap .legal-icon { transform: scale(1.04); }
+#legal .legal-card.is-tap .legal-icon::before { opacity: 1; }
+#legal .legal-card.is-tap .legal-icon svg {
   color: #FFB070;
   filter: drop-shadow(0 0 6px rgba(244, 119, 33, 0.65));
 }
+#legal .legal-card a.is-tap { color: var(--color-construction, #F47721); }
 
 /* ---------- Imagen ---------- */
 #legal .legal-visual svg { display: block; }
@@ -132,9 +148,94 @@
   clip-path: polygon(50% 0%, 100% 12%, 92% 85%, 50% 100%, 8% 85%, 0% 12%);
 }
 
-/* Sombra inferior, fuera del recorte */
 #legal .legal-shadow {
   width: 100%;
   height: auto;
   margin-top: -0.25rem;
+}
+
+/* ==========================================================================
+   RESPONSIVO (< 1024px): título centrado, imagen compacta y fichas en pestañas
+   ========================================================================== */
+@media (max-width: 1023.98px) {
+  #legal .legal-head,
+  #legal [data-legal-grid] { width: 100%; max-width: 40rem; margin-inline: auto; }
+  #legal .legal-visual {
+    width: min(100%, 16rem);
+    margin: 0.75rem auto 0;
+  }
+
+  #legal .legal-image {
+    aspect-ratio: auto;
+    height: calc(clamp(9rem, 45vw, 12rem) * 430 / 520);
+  }
+  #legal .legal-shadow { display: none; }
+
+  #legal .legal-card { padding: 1.25rem; }
+
+  #legal .legal-tab svg { transition: transform 0.3s ease, filter 0.3s ease; }
+  #legal .legal-tab.is-tap svg,
+  #legal .is-tabs:has(.legal-card.is-tap) .legal-tab[aria-selected="true"] svg {
+    animation: legal-icon-pop 0.6s ease;
+    filter: drop-shadow(0 0 6px rgba(244, 119, 33, 0.8));
+  }
+
+  @keyframes legal-icon-pop {
+    0%, 100% { transform: scale(1) rotate(0); }
+    30%      { transform: scale(1.35) rotate(-12deg); }
+    55%      { transform: scale(0.95) rotate(9deg); }
+    75%      { transform: scale(1.12) rotate(-4deg); }
+  }
+
+  /* Barra de pestañas */
+  #legal .legal-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.5rem; }
+  #legal .legal-tab {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.7rem 0.25rem;
+    border: 1px solid rgba(38, 61, 80, 0.22);
+    background: #FFFFFF;
+    color: var(--color-steel, #263D50);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+  }
+  #legal .legal-tab svg { width: 1.375rem; height: 1.375rem; color: var(--color-construction, #F47721); }
+  #legal .legal-tab[aria-selected="true"] {
+    background: var(--color-steel, #263D50);
+    border-color: var(--color-steel, #263D50);
+    box-shadow: inset 0 -3px 0 var(--color-construction, #F47721);
+    color: #FFFFFF;
+  }
+  #legal .legal-tab:focus-visible { outline: 2px solid var(--color-construction, #F47721); outline-offset: 2px; }
+
+  #legal .is-tabs { gap: 0.5rem; }
+  #legal .is-tabs .legal-card { grid-area: 2 / 1; display: block; visibility: hidden; }
+  #legal .is-tabs .legal-card.is-active { visibility: visible; }
+  #legal .is-tabs .legal-icon { display: none; }
+  #legal .is-tabs h3 {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+@media (min-width: 1024px) {
+  #legal .legal-tabs { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  #legal .legal-tab,
+  #legal .legal-tab svg,
+  #legal .legal-card,
+  #legal .legal-icon,
+  #legal .legal-icon svg { transition: none !important; }
+  #legal .legal-card .legal-icon,
+  #legal .legal-tab svg { transform: none !important; animation: none !important; }
 }

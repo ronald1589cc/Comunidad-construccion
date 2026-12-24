@@ -1,14 +1,14 @@
 @php
     $metrics = [
-        ['value' => 55,   'prefix' => 'US$', 'suffix' => 'M+', 'label' => 'Licitaciones ganadas en nuestra comunidad.'],
-        ['value' => 2500, 'prefix' => '',    'suffix' => '+',  'label' => 'Miembros verificados.'],
-        ['value' => 1000, 'prefix' => '',    'suffix' => '+',  'label' => 'Oportunidades comerciales compartidas.'],
-        ['value' => 100,  'prefix' => '',    'suffix' => '+',  'label' => 'Profesionales conectados con oportunidades laborales.'],
+        ['value' => 55,   'prefix' => 'US$', 'suffix' => 'M+', 'label' => 'Licitaciones ganadas en nuestra comunidad.',            'short' => 'Licitaciones ganadas.'],
+        ['value' => 2500, 'prefix' => '',    'suffix' => '+',  'label' => 'Miembros verificados.',                                'short' => 'Miembros verificados.'],
+        ['value' => 1000, 'prefix' => '',    'suffix' => '+',  'label' => 'Oportunidades comerciales compartidas.',               'short' => 'Oportunidades comerciales.'],
+        ['value' => 100,  'prefix' => '',    'suffix' => '+',  'label' => 'Profesionales conectados con oportunidades laborales.', 'short' => 'Profesionales conectados.'],
     ];
 
     $foto = asset('img/home/resultados.webp');
 @endphp
-<section id="resultados" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="resultados-title">
+<section id="resultados" class="w-full py-12 md:py-24 px-5 md:px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="resultados-title">
     <svg width="0" height="0" class="absolute" aria-hidden="true" focusable="false">
         <defs>
             <clipPath id="res-clip" clipPathUnits="objectBoundingBox">
@@ -19,17 +19,17 @@
     <div class="max-w-6xl mx-auto">
         
         <!-- Bloque superior: pastilla + título (izquierda) e imagen (derecha) -->
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-10 items-center">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-9 lg:gap-10 items-center">
 
             <div class="res-intro slide-card-left lg:col-span-6 text-center lg:text-left">
                 <!-- Pastilla Resultados -->
-                <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-6 shadow-2xs">
+                <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-4 md:mb-6 shadow-2xs">
                     <i data-lucide="chart-no-axes-combined" class="w-4 h-4" aria-hidden="true"></i>
                     Resultados
                 </span>
 
                 <!-- Título principal -->
-                <h2 id="resultados-title" class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-steel font-heading tracking-tight leading-tight">
+                <h2 id="resultados-title" class="text-2xl sm:text-4xl lg:text-5xl font-extrabold text-steel font-heading tracking-tight leading-tight">
                     Una red que genera acceso, conexiones y <span class="text-construction">resultados reales.</span>
                 </h2>
             </div>
@@ -56,7 +56,7 @@
 
         <!-- Métricas en fila con divisores y barra inferior -->
         <ul role="list" data-resultados-grid
-            class="res-stats grid grid-cols-2 lg:grid-cols-4 gap-y-10 list-none p-0 m-0 mt-14 md:mt-16 pt-10">
+            class="res-stats grid grid-cols-2 lg:grid-cols-4 gap-y-6 md:gap-y-10 list-none p-0 m-0 mt-10 md:mt-16 pt-6 md:pt-10">
             @foreach ($metrics as $m)
                 <li class="@container res-stat slide-card-left flex flex-col text-left px-4 lg:px-8">
                     <p class="metric-value font-extrabold text-steel font-heading tracking-tight tabular-nums mb-2 md:mb-3"
@@ -66,16 +66,17 @@
                        aria-label="{{ $m['prefix'] }}{{ number_format($m['value']) }}{{ $m['suffix'] }}">
                         {{ $m['prefix'] }}{{ number_format($m['value']) }}{{ $m['suffix'] }}
                     </p>
-                    <p class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed font-medium mb-5">
-                        {{ $m['label'] }}
+                    <p class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed font-medium mb-3 md:mb-5">
+                        <span class="md:hidden">{{ $m['short'] }}</span>
+                        <span class="hidden md:inline">{{ $m['label'] }}</span>
                     </p>
                     <span class="res-bar" aria-hidden="true"></span>
                 </li>
             @endforeach
         </ul>
 
-        <!-- Nota al pie -->
-        <p class="text-xs mt-12 max-w-2xl mx-auto text-center text-carbon/60 font-sans leading-relaxed">
+        <!-- Nota al pie (oculta en móvil) -->
+        <p class="hidden md:block text-xs mt-8 md:mt-12 max-w-2xl mx-auto text-center text-carbon/60 font-sans leading-relaxed">
             Las métricas corresponden a resultados y actividad reportados dentro de las comunidades. La comunidad facilita conexiones, pero no garantiza adjudicaciones, contratos o empleos.
         </p>
     </div>
