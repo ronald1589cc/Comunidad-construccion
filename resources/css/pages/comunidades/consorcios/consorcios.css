@@ -1,8 +1,1050 @@
 /* ==========================================================================
    PAGES / COMUNIDADES / CONSORCIOS / CONSORCIOS.CSS
-   Estilos específicos de la comunidad de Consorcios para Licitaciones y OxI
+   Diseño arquitectónico propio para Consorcios (similar en nivel, distinto en layout y figuras)
    ========================================================================== */
 
-#rutas .intent-card:hover h3 {
+/* ---------- 1. Hero ---------- */
+.consorcios-page .consorcios-hero {
+  background-color: #FFFFFF;
+}
+
+.consorcios-page .consorcios-hero-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 119, 33, 0.22), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--color-steel, #263D50);
+  border: 1px solid rgba(38, 61, 80, 0.9);
+  box-shadow: 0 22px 48px -20px rgba(38, 61, 80, 0.45);
+}
+
+/* ---------- Base compartida para contenedores de imagen ---------- */
+.consorcios-page .consorcios-img-slot {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(38, 61, 80, 0.08), rgba(244, 119, 33, 0.12));
+}
+
+.consorcios-page .consorcios-img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- FIGURA 1: Octágono achaflanado (#metricas) ---------- */
+.consorcios-page #metricas .consorcios-shape-octagon {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 16%, 100% 84%, 90% 100%, 10% 100%, 0% 84%, 0% 16%);
+  filter: drop-shadow(0 18px 28px rgba(38, 61, 80, 0.22));
+}
+
+.consorcios-page #metricas .consorcios-stats {
+  border-top: 2px solid rgba(38, 61, 80, 0.15);
+}
+
+.consorcios-page #metricas .consorcios-stat {
+  position: relative;
+}
+
+.consorcios-page #metricas .consorcios-stat:nth-child(even) {
+  border-left: 2px solid rgba(38, 61, 80, 0.15);
+}
+.consorcios-page #metricas .consorcios-stat:nth-child(n+3) {
+  border-top: 1px solid rgba(38, 61, 80, 0.12);
+}
+
+.consorcios-page #metricas .metric-value {
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1.05;
+}
+
+.consorcios-page #metricas .consorcios-bar {
+  display: block;
+  margin-top: auto;
+  width: 2.5rem;
+  height: 3px;
+  background-color: var(--color-construction, #F47721);
+  transition: width 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.consorcios-page #metricas .consorcios-stat:hover .consorcios-bar {
+  width: 100%;
+}
+
+/* ---------- Base de íconos en tarjetas interactivas (nunca desaparecen en hover) ---------- */
+.consorcios-page .metric-card-interactive .icon-box {
+  transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.consorcios-page .metric-card-interactive .icon-box svg {
+  transition: color 0.3s ease;
+}
+
+.consorcios-page .metric-card-interactive:hover .icon-box {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.consorcios-page .metric-card-interactive:hover .icon-box svg {
   color: var(--color-steel, #263D50);
+}
+
+/* ---------- 3, 5, 9. Tarjetas editoriales (solo barra inferior de metric-card-interactive) ---------- */
+.consorcios-page .consorcios-editorial-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.28s ease, box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+}
+
+/* HOVER #rutas: Blanco editorial elevado + borde Azul Acero + ícono naranja sólido */
+.consorcios-page #rutas .intent-card:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 18px 36px -14px rgba(38, 61, 80, 0.22);
+}
+
+.consorcios-page #rutas .intent-card:hover p {
+  color: rgba(34, 38, 41, 0.85) !important;
+}
+
+.consorcios-page #rutas .intent-card:hover h3,
+.consorcios-page #rutas .intent-card:hover .card-num {
+  color: var(--color-steel, #263D50) !important;
+}
+
+.consorcios-page #rutas .intent-card:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #rutas .intent-card:hover .icon-box {
+  background-color: var(--color-construction, #F47721);
+  border-color: var(--color-construction, #F47721);
+}
+
+.consorcios-page #rutas .intent-card:hover .icon-box svg {
+  color: #FFFFFF;
+}
+
+.consorcios-page #rutas .intent-card:hover .card-action a {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  color: #FFFFFF !important;
+}
+
+.consorcios-page #rutas .intent-card:hover .card-action a span {
+  color: #FFFFFF !important;
+}
+
+/* HOVER #para-quien (Audiencia): Fondo Naranja Construcción + ícono blanco sólido */
+.consorcios-page #para-quien .metric-card-interactive:hover {
+  background-color: var(--color-construction, #F47721) !important;
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #para-quien .metric-card-interactive:hover .icon-box {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.consorcios-page #para-quien .metric-card-interactive:hover .icon-box svg {
+  color: var(--color-steel, #263D50);
+}
+
+/* HOVER #casos (Casos de Conexión): Fondo Azul Acero + texto blanco + barra inferior naranja */
+.consorcios-page #casos .metric-card-interactive::after {
+  background: var(--color-construction, #F47721);
+}
+
+.consorcios-page #casos .metric-card-interactive:hover {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 20px 40px -16px rgba(38, 61, 80, 0.4);
+}
+
+.consorcios-page #casos .metric-card-interactive:hover h3 {
+  color: #FFFFFF !important;
+}
+
+.consorcios-page #casos .metric-card-interactive:hover p {
+  color: rgba(255, 255, 255, 0.82) !important;
+}
+
+.consorcios-page #casos .metric-card-interactive:hover .card-num {
+  color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #casos .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #casos .metric-card-interactive:hover .icon-box {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.consorcios-page #casos .metric-card-interactive:hover .icon-box svg {
+  color: var(--color-construction, #F47721);
+}
+
+/* ---------- FIGURA 2: Arco arquitectónico (#problema) ---------- */
+.consorcios-page #problema .consorcios-shape-arch {
+  border-radius: 999px 999px 0 0;
+  border: 2px solid rgba(38, 61, 80, 0.2);
+  border-bottom: 4px solid var(--color-construction, #F47721);
+  box-shadow: 0 20px 40px -20px rgba(38, 61, 80, 0.35);
+}
+
+/* HOVER #problema (El Desafío): Fondo Azul Acero + texto blanco + barra inferior naranja */
+.consorcios-page #problema .metric-card-interactive::after {
+  background: var(--color-construction, #F47721);
+}
+
+.consorcios-page #problema .metric-card-interactive:hover {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 16px 32px -14px rgba(38, 61, 80, 0.38);
+}
+
+.consorcios-page #problema .metric-card-interactive:hover span {
+  color: #FFFFFF !important;
+}
+
+.consorcios-page #problema .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #problema .metric-card-interactive:hover .icon-box {
+  background-color: var(--color-construction, #F47721);
+  border-color: var(--color-construction, #F47721);
+}
+
+.consorcios-page #problema .metric-card-interactive:hover .icon-box svg {
+  color: #FFFFFF;
+}
+
+.consorcios-page #problema .consorcios-quote {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  border-left: 4px solid var(--color-construction, #F47721);
+  box-shadow: 0 12px 28px -16px rgba(38, 61, 80, 0.25);
+}
+
+/* ---------- 6. Qué Publicar / Oportunidades (#publicar) ---------- */
+/* HOVER #publicar: Borde naranja + fondo tenue + ícono Azul Acero */
+.consorcios-page #publicar .metric-card-interactive {
+  transition: transform 0.25s ease, background-color 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.consorcios-page #publicar .metric-card-interactive:hover {
+  background-color: rgba(244, 119, 33, 0.06) !important;
+  border-color: var(--color-construction, #F47721) !important;
+  box-shadow: 0 14px 28px -14px rgba(244, 119, 33, 0.25);
+}
+
+.consorcios-page #publicar .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #publicar .metric-card-interactive:hover .icon-box {
+  background-color: var(--color-steel, #263D50);
+  border-color: var(--color-steel, #263D50);
+}
+
+.consorcios-page #publicar .metric-card-interactive:hover .icon-box svg {
+  color: #FFFFFF;
+}
+
+.consorcios-page #publicar .consorcios-alliance-panel {
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 100%, rgba(244, 119, 33, 0.22), transparent 55%),
+    var(--color-steel, #263D50);
+  border: 1px solid var(--color-steel, #263D50);
+  box-shadow: 0 18px 40px -18px rgba(38, 61, 80, 0.4);
+}
+
+/* ---------- FIGURA 3: Paralelogramo inclinado + Timeline horizontal (#como-funciona) ---------- */
+.consorcios-page #como-funciona .consorcios-shape-parallelogram {
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+  filter: drop-shadow(0 16px 26px rgba(38, 61, 80, 0.22));
+}
+
+/* HOVER #como-funciona: Blanco elevado + borde naranja + cuadro paso Azul Acero con ícono blanco */
+.consorcios-page #como-funciona .metric-card-interactive:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-construction, #F47721) !important;
+  box-shadow: 0 16px 32px -14px rgba(38, 61, 80, 0.2);
+}
+
+.consorcios-page #como-funciona .metric-card-interactive:hover p {
+  color: rgba(34, 38, 41, 0.8) !important;
+}
+
+.consorcios-page #como-funciona .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.consorcios-page #como-funciona .step-num {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.consorcios-page #como-funciona .step-num-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.consorcios-page #como-funciona .step-num-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  color: #FFFFFF !important;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.consorcios-page #como-funciona li:hover .step-num {
+  background-color: var(--color-steel, #263D50);
+  color: #FFFFFF !important;
+}
+
+.consorcios-page #como-funciona li:hover .step-num-text {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.consorcios-page #como-funciona li:hover .step-num-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- FIGURA 4: Hexágono técnico (#seguridad) ---------- */
+.consorcios-page #seguridad .consorcios-shape-hexagon-wrap {
+  filter: drop-shadow(0 18px 24px rgba(38, 61, 80, 0.25));
+}
+
+.consorcios-page #seguridad .consorcios-shape-hexagon {
+  clip-path: polygon(22% 4%, 78% 4%, 98% 50%, 78% 96%, 22% 96%, 2% 50%);
+}
+
+.consorcios-page #seguridad .icon-box {
+  transition: background-color 0.35s ease, border-color 0.35s ease;
+}
+
+.consorcios-page #seguridad .metric-card-interactive:hover .icon-box {
+  background-color: #FFFFFF;
+  border-color: #FFFFFF;
+}
+
+.consorcios-page #seguridad .metric-card-interactive:hover .icon-box svg {
+  color: var(--color-steel, #263D50);
+}
+
+.consorcios-page #seguridad .security-quote {
+  background-color: #FFFFFF;
+  border-top: 1px solid rgba(38, 61, 80, 0.18);
+  border-bottom: 1px solid rgba(38, 61, 80, 0.18);
+}
+
+/* ---------- FIGURA 5: Doble esquina opuesta redondeada (#faq) ---------- */
+.consorcios-page #faq .consorcios-shape-leaf {
+  border-radius: 0 72px 0 72px;
+  border: 2px solid rgba(38, 61, 80, 0.2);
+  border-top: 4px solid var(--color-construction, #F47721);
+  box-shadow: 0 18px 38px -18px rgba(38, 61, 80, 0.3);
+}
+
+/* ---------- 10, 12, 13. Sección Unificada (#cta-final: 3 Banners Horizontales) ---------- */
+.consorcios-page #solicitar-acceso,
+.consorcios-page #banco {
+  scroll-margin-top: 88px;
+}
+
+.consorcios-page #cta-final .consorcios-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.consorcios-page #cta-final .consorcios-banner > :not(.blueprint-corner) {
+  position: relative;
+  z-index: 1;
+}
+
+.consorcios-page #cta-final .consorcios-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background: var(--color-construction, #F47721);
+  z-index: 2;
+  transition: width 0.45s ease;
+}
+
+.consorcios-page #cta-final .consorcios-banner:hover::before {
+  width: 100%;
+}
+
+.consorcios-page #cta-final .consorcios-banner-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .consorcios-page #cta-final .consorcios-banner-body {
+    gap: 1.75rem;
+    padding: 1.75rem 1.75rem;
+  }
+}
+
+.consorcios-page #cta-final .consorcios-banner-icon {
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--color-construction, #F47721);
+  border: 1px solid rgba(38, 61, 80, 0.12);
+  box-shadow: 0 10px 24px -12px rgba(38, 61, 80, 0.35);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .consorcios-page #cta-final .consorcios-banner-icon {
+    display: flex;
+  }
+  .consorcios-page #cta-final .consorcios-banner-content {
+    padding-left: 1.75rem;
+    border-left: 2px solid var(--color-construction, #F47721);
+  }
+}
+
+.consorcios-page #cta-final .consorcios-banner:hover .consorcios-banner-icon {
+  background: var(--color-construction, #F47721);
+  border-color: var(--color-construction, #F47721);
+  color: #FFFFFF;
+  transform: translateY(-3px);
+}
+
+.consorcios-page #cta-final .consorcios-banner-media {
+  position: relative;
+  flex: 0 0 auto;
+  height: 160px;
+}
+
+@media (min-width: 768px) {
+  .consorcios-page #cta-final .consorcios-banner {
+    flex-direction: row;
+    min-height: 210px;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner--reverse .consorcios-banner-media {
+    order: -1;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-media {
+    flex: 0 0 40%;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-media img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+/* Banner 1: Solicitar Acceso (oscuro) + FIGURA 6: Trapecio diagonal */
+.consorcios-page #cta-final .consorcios-access-card {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(244, 119, 33, 0.28), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--color-steel, #263D50);
+  border: 1px solid var(--color-steel, #263D50);
+  box-shadow: 0 18px 40px -18px rgba(38, 61, 80, 0.55);
+}
+
+.consorcios-page #cta-final .consorcios-access-card .consorcios-banner-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+@media (min-width: 768px) {
+  .consorcios-page #cta-final .consorcios-shape-trapezoid {
+    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+}
+
+/* Banner 2: CTA Final + FIGURA 7: Esquina biselada */
+.consorcios-page #cta-final .consorcios-final-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 119, 33, 0.10), transparent 50%),
+    #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}
+
+@media (min-width: 768px) {
+  .consorcios-page #cta-final .consorcios-shape-bevel {
+    clip-path: polygon(0% 0%, 84% 0%, 100% 28%, 100% 100%, 0% 100%);
+  }
+}
+
+/* Banner 3: Banco de la Construcción + FIGURA 8: Arco lateral curvo */
+.consorcios-page #cta-final .consorcios-banco-card {
+  background:
+    radial-gradient(circle at 100% 100%, rgba(244, 119, 33, 0.10), transparent 45%),
+    linear-gradient(120deg, #FFFFFF 55%, rgba(233, 236, 239, 0.7));
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}
+
+@media (min-width: 1024px) {
+  .consorcios-page #cta-final .consorcios-shape-semicircle {
+    border-radius: 180px 0 0 180px;
+    border-left: 3px solid var(--color-construction, #F47721);
+  }
+}
+
+/* ==========================================================================
+   RESPONSIVO (< 1024px) — Estilo equivalente a Home adaptado a Consorcios
+   ========================================================================== */
+
+/* ---------- Cómo Funciona móvil (.paso-m) ---------- */
+.consorcios-page #como-funciona .paso-tab {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.22);
+  color: var(--color-steel, #263D50);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.consorcios-page #como-funciona .paso-tab.is-active {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  color: #FFFFFF !important;
+}
+
+.consorcios-page #como-funciona .paso-panel {
+  --paso-bg: #FFFFFF;
+  --paso-line: rgba(38, 61, 80, 0.2);
+  background-color: var(--paso-bg);
+  border: 1px solid var(--paso-line);
+}
+
+.consorcios-page #como-funciona .paso-beak {
+  position: absolute;
+  top: -6px;
+  left: var(--beak-x, 28px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--paso-bg);
+  border-top: 1px solid var(--paso-line);
+  border-left: 1px solid var(--paso-line);
+  transform: rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.consorcios-page #como-funciona .paso-m.is-ready .paso-beak {
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.consorcios-page #como-funciona .paso-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(38, 61, 80, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.consorcios-page #como-funciona .paso-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-construction, #F47721);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.consorcios-page #como-funciona .paso-bar > span.is-run {
+  animation: consorcios-fill var(--paso-ms, 5000ms) linear forwards;
+}
+
+.consorcios-page #como-funciona .paso-m.is-paused .paso-bar > span {
+  animation-play-state: paused;
+}
+
+.consorcios-page #como-funciona .paso-stack {
+  display: grid;
+}
+
+.consorcios-page #como-funciona .paso-body {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.consorcios-page #como-funciona .paso-body.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: consorcios-in-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.consorcios-page #como-funciona .paso-m[data-dir="prev"] .paso-body.is-active {
+  animation-name: consorcios-in-prev;
+}
+
+.consorcios-page #como-funciona .paso-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+
+.consorcios-page #como-funciona .paso-nav-btn,
+.consorcios-page #faq .faq-nav-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-steel, #263D50);
+  background: #FFFFFF;
+  border: 1px solid var(--color-steel, #263D50);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.consorcios-page #como-funciona .paso-nav-next,
+.consorcios-page #faq .faq-nav-next {
+  color: #FFFFFF;
+  background-color: var(--color-steel, #263D50);
+  border-bottom: 3px solid var(--color-construction, #F47721);
+}
+
+/* ---------- Seguridad móvil (.pilar-m) ---------- */
+.consorcios-page #seguridad .pilar-tab {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.22);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.consorcios-page #seguridad .pilar-tab.is-active {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+}
+
+.consorcios-page #seguridad .pilar-tab.is-active .icon-box {
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+.consorcios-page #seguridad .pilar-tab.is-active .icon-box svg {
+  color: var(--color-steel, #263D50) !important;
+}
+
+.consorcios-page #seguridad .pilar-panel {
+  --pilar-bg: #FFFFFF;
+  --pilar-line: rgba(38, 61, 80, 0.2);
+  background-color: var(--pilar-bg);
+  border: 1px solid var(--pilar-line);
+}
+
+.consorcios-page #seguridad .pilar-beak {
+  position: absolute;
+  top: -6px;
+  left: var(--beak-x, 28px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--pilar-bg);
+  border-top: 1px solid var(--pilar-line);
+  border-left: 1px solid var(--pilar-line);
+  transform: rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.consorcios-page #seguridad .pilar-m.is-ready .pilar-beak {
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.consorcios-page #seguridad .pilar-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(38, 61, 80, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.consorcios-page #seguridad .pilar-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-construction, #F47721);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.consorcios-page #seguridad .pilar-bar > span.is-run {
+  animation: consorcios-fill var(--pilar-ms, 4500ms) linear forwards;
+}
+
+.consorcios-page #seguridad .pilar-m.is-paused .pilar-bar > span {
+  animation-play-state: paused;
+}
+
+.consorcios-page #seguridad .pilar-stack {
+  display: grid;
+}
+
+.consorcios-page #seguridad .pilar-body {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.consorcios-page #seguridad .pilar-body.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: consorcios-in-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.consorcios-page #seguridad .pilar-m[data-dir="prev"] .pilar-body.is-active {
+  animation-name: consorcios-in-prev;
+}
+
+@keyframes consorcios-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes consorcios-in-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes consorcios-in-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- FAQ y Carrusel Controls base (ocultar controles móviles en escritorio) ---------- */
+.consorcios-page #faq .faq-count,
+.consorcios-page #faq .faq-pager-nav,
+.consorcios-page #faq .faq-dots,
+.consorcios-page .cd-controls {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  /* --- FAQ tarjeta paso a paso en móvil/tablet --- */
+  .consorcios-page #faq .faq-col-list {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .consorcios-page #faq #faq-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .consorcios-page #faq .faq-item {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    border-top: 3px solid var(--color-construction, #F47721);
+  }
+
+  .consorcios-page #faq .faq-item:not(.is-current) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .consorcios-page #faq .faq-item.is-current {
+    animation: consorcios-in-next 0.35s ease both;
+  }
+
+  .consorcios-page #faq .faq-item::before,
+  .consorcios-page #faq .faq-item .blueprint-corner,
+  .consorcios-page #faq .faq-chevron-box {
+    display: none;
+  }
+
+  .consorcios-page #faq .faq-toggle {
+    cursor: default;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 1rem 4.75rem 0.5rem 1.25rem;
+    text-align: left;
+  }
+
+  .consorcios-page #faq .faq-q {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .consorcios-page #faq .faq-count {
+    display: block;
+    position: absolute;
+    top: 1.05rem;
+    right: 1.25rem;
+    font-family: var(--font-heading, inherit);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #B84E08;
+  }
+
+  .consorcios-page #faq .faq-answer-inner p {
+    padding: 0.25rem 1.25rem 1.25rem;
+    text-align: left;
+  }
+
+  .consorcios-page #faq .faq-pager-nav {
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin-top: 1rem;
+  }
+
+  .consorcios-page #faq .faq-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+
+  .consorcios-page #faq .faq-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .consorcios-page #faq .faq-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .consorcios-page #faq .faq-dot.is-active {
+    width: 28px;
+    background: transparent;
+  }
+
+  .consorcios-page #faq .faq-dot.is-active::before {
+    width: 22px;
+    background: var(--color-construction, #F47721);
+  }
+
+  /* --- CTA Final carrusel 3D en móvil/tablet --- */
+  .consorcios-page #cta-final .consorcios-banner {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-media {
+    order: -1;
+    flex: 0 0 auto;
+    align-self: stretch;
+    height: clamp(140px, 30vw, 200px);
+    clip-path: none;
+    border-radius: 0;
+    border-left: 0;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-media img {
+    position: static;
+    object-position: center;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-body {
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .consorcios-page #cta-final .consorcios-banner-content {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* --- Carrusel automático en capas (< 1024px): Rutas, Audiencia (#para-quien), Casos y Acceso & Soluciones (#cta-final) --- */
+  .consorcios-page .cd-viewport {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .consorcios-page .cd-viewport.is-carousel {
+    overflow: clip;
+    padding: 0.25rem 0 1.25rem;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .consorcios-page .is-carousel .cd-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .consorcios-page .is-carousel .consorcios-banner,
+  .consorcios-page .is-carousel .consorcios-carousel-item {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: 86%;
+    min-width: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .consorcios-page .is-carousel .consorcios-banner.is-active,
+  .consorcios-page .is-carousel .consorcios-carousel-item.is-active {
+    z-index: 3;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .consorcios-page .is-carousel .consorcios-banner.is-prev,
+  .consorcios-page .is-carousel .consorcios-banner.is-next,
+  .consorcios-page .is-carousel .consorcios-carousel-item.is-prev,
+  .consorcios-page .is-carousel .consorcios-carousel-item.is-next {
+    z-index: 1;
+    opacity: 1 !important;
+    filter: brightness(0.9);
+    cursor: pointer;
+  }
+
+  .consorcios-page .is-carousel .consorcios-banner.is-prev,
+  .consorcios-page .is-carousel .consorcios-carousel-item.is-prev {
+    transform: translateX(-13%) scale(0.86) !important;
+  }
+
+  .consorcios-page .is-carousel .consorcios-banner.is-next,
+  .consorcios-page .is-carousel .consorcios-carousel-item.is-next {
+    transform: translateX(13%) scale(0.86) !important;
+  }
+
+  .consorcios-page .is-carousel .consorcios-carousel-item:not(.is-active):not(.is-prev):not(.is-next) {
+    z-index: 0;
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: scale(0.8) !important;
+  }
+
+  .consorcios-page .cd-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .consorcios-page .cd-controls button {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2.5rem;
+    cursor: pointer;
+  }
+
+  .consorcios-page .cd-controls .cd-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: 0.5rem;
+    border: 1px solid rgba(38, 61, 80, 0.22);
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: var(--color-steel, #263D50);
+  }
+
+  .consorcios-page .cd-arrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+
+  .consorcios-page .cd-arrow--prev::before {
+    transform: translateX(2px) rotate(-135deg);
+  }
+
+  .consorcios-page .cd-arrow--next::before {
+    transform: translateX(-2px) rotate(45deg);
+  }
+
+  .consorcios-page .cd-dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .consorcios-page .cd-dot[aria-current="true"]::before {
+    width: 1.5rem;
+    background: var(--color-construction, #F47721);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .consorcios-page #como-funciona .paso-bar,
+  .consorcios-page #seguridad .pilar-bar {
+    display: none;
+  }
+
+  .consorcios-page #como-funciona .paso-body.is-active,
+  .consorcios-page #seguridad .pilar-body.is-active,
+  .consorcios-page .is-carousel .consorcios-banner,
+  .consorcios-page .is-carousel .consorcios-carousel-item {
+    animation: none !important;
+    transition: none !important;
+  }
 }

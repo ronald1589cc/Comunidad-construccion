@@ -7,23 +7,24 @@
 @endsection
 
 @section('content')
+<div class="consorcios-page">
     <!-- 1. Hero -->
     @include('pages.comunidades.consorcios.sections.hero')
 
-    <!-- 2. Métricas de Actividad -->
-    @include('pages.comunidades.consorcios.sections.metricas')
+    <!-- 2. Resultados -->
+    @include('pages.comunidades.consorcios.sections.resultados')
 
-    <!-- 3. Rutas y Necesidades -->
+    <!-- 3. Rutas de Conexión -->
     @include('pages.comunidades.consorcios.sections.rutas')
 
-    <!-- 4. El Problema -->
-    @include('pages.comunidades.consorcios.sections.problema')
+    <!-- 4. El Desafío -->
+    @include('pages.comunidades.consorcios.sections.desafio')
 
     <!-- 5. Para Quién es -->
     @include('pages.comunidades.consorcios.sections.para-quien')
 
-    <!-- 6. Qué Publicar -->
-    @include('pages.comunidades.consorcios.sections.publicar')
+    <!-- 6. Oportunidades -->
+    @include('pages.comunidades.consorcios.sections.oportunidades')
 
     <!-- 7. Cómo Funciona -->
     @include('pages.comunidades.consorcios.sections.como-funciona')
@@ -34,20 +35,12 @@
     <!-- 9. Casos de Conexión -->
     @include('pages.comunidades.consorcios.sections.casos')
 
-    <!-- 10. Formulario de Acceso -->
-    @include('pages.comunidades.consorcios.sections.solicitar-acceso')
-
-    <!-- 11. Preguntas Frecuentes -->
+    <!-- 10. Preguntas Frecuentes -->
     @include('pages.comunidades.consorcios.sections.faq')
 
-    <!-- 12. CTA Final -->
+    <!-- 11. Solicitar Acceso, CTA Final y Banco de la Construcción -->
     @include('pages.comunidades.consorcios.sections.cta-final')
-
-    <!-- 13. Solución Complementaria: Banco de la Construcción -->
-    @include('pages.comunidades.consorcios.sections.banco')
-
-    <!-- Barra Móvil Fija -->
-    @include('pages.comunidades.consorcios.sections.mobile-bar')
+</div>
 @endsection
 
 @section('footer')
