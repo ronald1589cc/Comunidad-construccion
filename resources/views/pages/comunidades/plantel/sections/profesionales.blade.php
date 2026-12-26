@@ -7,18 +7,19 @@
     ];
 @endphp
 
-<section id="profesionales" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="profesionales-title">
-    <div class="max-w-4xl mx-auto text-center">
-        <div class="mb-12 md:mb-16 fade-up">
-            <span class="inline-flex items-center px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
+<section id="profesionales" class="w-full py-14 sm:py-16 md:py-24 px-4 sm:px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="profesionales-title">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14 fade-up">
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
+                <i data-lucide="user-check" class="w-4 h-4" aria-hidden="true"></i>
                 Para Profesionales
             </span>
-            <h2 id="profesionales-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight max-w-3xl mx-auto">
-                Convierte tu experiencia en nuevas oportunidades profesionales
+            <h2 id="profesionales-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight">
+                Convierte tu experiencia en <span class="text-construction">nuevas oportunidades profesionales</span>
             </h2>
         </div>
 
-        <div class="grid sm:grid-cols-2 gap-4 mb-10 text-left">
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8 text-left">
             @foreach ($beneficios as $b)
                 <div class="relative p-5 metric-card-interactive slide-card-left flex items-start gap-4">
                     <span class="blueprint-corner" aria-hidden="true"></span>
@@ -34,16 +35,8 @@
             @endforeach
         </div>
 
-        <blockquote class="security-quote max-w-3xl mx-auto p-6 md:p-8 text-left space-y-2">
-            <p class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed">
-                • Algunas publicaciones pueden corresponder a licitaciones o expresiones de interés y no representan una contratación confirmada.
-            </p>
-            <p class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed">
-                • La empresa responsable realiza su propio proceso de evaluación y selección.
-            </p>
-            <p class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed">
-                • Una expresión de interés o solicitud de CV no constituye una oferta laboral ni garantiza una futura contratación.
-            </p>
-        </blockquote>
+        <p class="text-xs text-center text-carbon/60 font-sans max-w-3xl mx-auto leading-relaxed">
+            Algunas publicaciones pueden corresponder a licitaciones o expresiones de interés y no representan una contratación confirmada. La empresa responsable realiza su propio proceso de evaluación y selección.
+        </p>
     </div>
 </section>

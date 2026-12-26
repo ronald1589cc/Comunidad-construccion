@@ -1,8 +1,962 @@
 /* ==========================================================================
    PAGES / COMUNIDADES / PLANTEL / PLANTEL.CSS
-   Estilos específicos de la comunidad de Plantel Profesional Técnico
+   Diseño arquitectónico propio para Plantel Técnico (escritorio + responsivo)
    ========================================================================== */
 
-#empresas .spec-badge {
-  transition: all 0.2s ease;
+/* ---------- 1. Hero ---------- */
+.plantel-page .plantel-hero {
+  background-color: #FFFFFF;
+}
+
+.plantel-page .plantel-hero-card {
+  position: relative;
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 119, 33, 0.22), transparent 55%),
+    linear-gradient(rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.04) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--color-steel, #263D50);
+  border: 1px solid rgba(38, 61, 80, 0.9);
+  box-shadow: 0 22px 48px -20px rgba(38, 61, 80, 0.45);
+}
+
+/* ---------- Base compartida para contenedores de imagen ---------- */
+.plantel-page .plantel-img-slot {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, rgba(38, 61, 80, 0.08), rgba(244, 119, 33, 0.12));
+}
+
+.plantel-page .plantel-img-slot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* ---------- 2. Resultados / Métricas (#metricas) ---------- */
+.plantel-page #metricas .plantel-shape-octagon {
+  clip-path: polygon(10% 0%, 90% 0%, 100% 16%, 100% 84%, 90% 100%, 10% 100%, 0% 84%, 0% 16%);
+  filter: drop-shadow(0 18px 28px rgba(38, 61, 80, 0.22));
+}
+
+.plantel-page #metricas .plantel-stats {
+  border-top: 2px solid rgba(38, 61, 80, 0.15);
+}
+
+.plantel-page #metricas .plantel-stat {
+  position: relative;
+}
+
+@media (min-width: 640px) {
+  .plantel-page #metricas .plantel-stat + .plantel-stat {
+    border-left: 2px solid rgba(38, 61, 80, 0.15);
+  }
+}
+
+.plantel-page #metricas .metric-value {
+  font-size: clamp(1.85rem, 2.8vw, 2.45rem);
+  line-height: 1.05;
+}
+
+.plantel-page #metricas .plantel-bar {
+  display: block;
+  margin-top: auto;
+  height: 3px;
+  width: 2.75rem;
+  background: var(--color-construction, #F47721);
+  transition: width 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.plantel-page #metricas .plantel-stat:hover .plantel-bar {
+  width: 100%;
+}
+
+/* ---------- Base compartida de íconos en tarjetas interactivas ---------- */
+.plantel-page .metric-card-interactive .icon-box {
+  transition: background-color 0.28s ease, border-color 0.28s ease;
+}
+
+.plantel-page .metric-card-interactive .icon-box svg {
+  transition: color 0.28s ease;
+}
+
+.plantel-page .metric-card-interactive:hover .icon-box {
+  background-color: var(--color-construction, #F47721) !important;
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.plantel-page .metric-card-interactive:hover .icon-box svg {
+  color: #FFFFFF !important;
+}
+
+/* Tarjetas editoriales (solo barra inferior de metric-card-interactive) */
+.plantel-page .plantel-editorial-card {
+  position: relative;
+  overflow: hidden;
+  transition: box-shadow 0.32s ease, border-color 0.32s ease, background-color 0.32s ease;
+}
+
+/* ---------- 3. Rutas (#rutas) ---------- */
+.plantel-page #rutas .intent-card:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 18px 36px -14px rgba(38, 61, 80, 0.22);
+}
+
+.plantel-page #rutas .intent-card:hover h3,
+.plantel-page #rutas .intent-card:hover .card-num {
+  color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #rutas .intent-card:hover p {
+  color: rgba(38, 61, 80, 0.85) !important;
+}
+
+.plantel-page #rutas .intent-card:hover .icon-box {
+  background-color: var(--color-construction, #F47721) !important;
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.plantel-page #rutas .intent-card:hover .icon-box svg {
+  color: #FFFFFF !important;
+}
+
+/* ---------- 4. Para Empresas (#empresas) ---------- */
+.plantel-page #empresas .plantel-quote {
+  border-left: 4px solid var(--color-construction, #F47721);
+  background: linear-gradient(90deg, rgba(244, 119, 33, 0.08), rgba(38, 61, 80, 0.03));
+}
+
+.plantel-page #empresas .plantel-shape-arch {
+  border-radius: 999px 999px 16px 16px;
+  border: 2px solid rgba(38, 61, 80, 0.14);
+  box-shadow: 0 20px 38px -18px rgba(38, 61, 80, 0.35);
+}
+
+.plantel-page #empresas .metric-card-interactive::after,
+.plantel-page #profesionales .metric-card-interactive::after {
+  background: var(--color-construction, #F47721);
+}
+
+.plantel-page #empresas .metric-card-interactive:hover {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 16px 32px -14px rgba(38, 61, 80, 0.38);
+}
+
+.plantel-page #empresas .metric-card-interactive:hover span {
+  color: #FFFFFF !important;
+}
+
+.plantel-page #empresas .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.plantel-page #empresas .spec-badge {
+  transition: border-color 0.2s ease, color 0.2s ease, background-color 0.2s ease;
+}
+
+.plantel-page #empresas .spec-badge:hover {
+  border-color: var(--color-construction, #F47721);
+  color: var(--color-steel, #263D50);
+  background-color: rgba(244, 119, 33, 0.06);
+}
+
+/* ---------- 5. Para Profesionales (#profesionales) ---------- */
+.plantel-page #profesionales .metric-card-interactive:hover {
+  background-color: rgba(244, 119, 33, 0.06) !important;
+  border-color: var(--color-construction, #F47721) !important;
+  box-shadow: 0 14px 28px -14px rgba(244, 119, 33, 0.25);
+}
+
+.plantel-page #profesionales .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.plantel-page #profesionales .metric-card-interactive:hover .icon-box {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #profesionales .metric-card-interactive:hover .icon-box svg {
+  color: #FFFFFF !important;
+}
+
+/* ---------- 6. Cómo Funciona (#como-funciona) ---------- */
+.plantel-page #como-funciona .plantel-shape-parallelogram {
+  clip-path: polygon(6% 0%, 100% 0%, 94% 100%, 0% 100%);
+  box-shadow: 0 18px 34px -16px rgba(38, 61, 80, 0.35);
+}
+
+.plantel-page #como-funciona .tab-btn {
+  color: rgba(38, 61, 80, 0.78);
+}
+
+.plantel-page #como-funciona .tab-btn.active {
+  background-color: var(--color-steel, #263D50);
+  color: #FFFFFF;
+  box-shadow: 0 4px 12px -4px rgba(38, 61, 80, 0.45);
+}
+
+.plantel-page #como-funciona .metric-card-interactive:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-construction, #F47721) !important;
+  box-shadow: 0 16px 32px -14px rgba(38, 61, 80, 0.2);
+}
+
+.plantel-page #como-funciona .metric-card-interactive:hover p {
+  color: rgba(38, 61, 80, 0.85) !important;
+}
+
+.plantel-page #como-funciona .metric-card-interactive:hover .blueprint-corner {
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+.plantel-page #como-funciona .step-num {
+  position: relative;
+  overflow: hidden;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.plantel-page #como-funciona .step-num-text {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.plantel-page #como-funciona .step-num-icon {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 18px;
+  height: 18px;
+  margin: -9px 0 0 -9px;
+  color: #FFFFFF !important;
+  opacity: 0;
+  transform: scale(0.75);
+  transition: opacity 0.25s ease, transform 0.25s ease;
+}
+
+.plantel-page #como-funciona li:hover .step-num {
+  background-color: var(--color-steel, #263D50);
+  color: #FFFFFF !important;
+}
+
+.plantel-page #como-funciona li:hover .step-num-text {
+  opacity: 0;
+  transform: scale(0.75);
+}
+
+.plantel-page #como-funciona li:hover .step-num-icon {
+  opacity: 1;
+  transform: scale(1);
+}
+
+/* ---------- 7. Estándar de Publicación (#estandar) ---------- */
+.plantel-page #estandar .metric-card-interactive:hover {
+  background-color: rgba(244, 119, 33, 0.06) !important;
+  border-color: var(--color-construction, #F47721) !important;
+}
+
+/* ---------- 8. Seguridad (#seguridad) ---------- */
+.plantel-page #seguridad .plantel-shape-hexagon-wrap {
+  filter: drop-shadow(0 18px 24px rgba(38, 61, 80, 0.25));
+}
+
+.plantel-page #seguridad .plantel-shape-hexagon {
+  clip-path: polygon(22% 4%, 78% 4%, 98% 50%, 78% 96%, 22% 96%, 2% 50%);
+}
+
+.plantel-page #seguridad .metric-card-interactive:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 14px 28px -14px rgba(38, 61, 80, 0.22);
+}
+
+.plantel-page #seguridad .metric-card-interactive:hover .icon-box {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #seguridad .metric-card-interactive:hover .icon-box svg {
+  color: #FFFFFF !important;
+}
+
+/* ---------- 9. FAQ (#faq) ---------- */
+.plantel-page #faq .plantel-shape-leaf {
+  border-radius: 48px 0 48px 0;
+  border: 2px solid rgba(38, 61, 80, 0.16);
+  box-shadow: 0 18px 34px -18px rgba(38, 61, 80, 0.35);
+}
+
+/* ---------- 10. Ecosistema (#ecosistema) ---------- */
+.plantel-page #ecosistema .plantel-editorial-card:hover {
+  background-color: #FFFFFF !important;
+  border-color: var(--color-steel, #263D50) !important;
+  box-shadow: 0 18px 36px -14px rgba(38, 61, 80, 0.22);
+}
+
+.plantel-page #ecosistema .plantel-editorial-card:hover h3,
+.plantel-page #ecosistema .plantel-editorial-card:hover .card-num {
+  color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #ecosistema .plantel-editorial-card:hover p {
+  color: rgba(38, 61, 80, 0.85) !important;
+}
+
+/* ---------- 11. Banners arquitectónicos (#solicitar-acceso y #cta-final) ---------- */
+.plantel-page .plantel-banner {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: box-shadow 0.35s ease, border-color 0.35s ease;
+}
+
+.plantel-page .plantel-banner::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0;
+  background-color: var(--color-construction, #F47721);
+  transition: width 0.4s ease;
+  z-index: 3;
+}
+
+.plantel-page .plantel-banner:hover::before {
+  width: 100%;
+}
+
+.plantel-page .plantel-banner-body {
+  flex: 1 1 auto;
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  padding: 2rem 1.5rem;
+  min-width: 0;
+}
+
+@media (min-width: 768px) {
+  .plantel-page .plantel-banner-body {
+    gap: 1.75rem;
+    padding: 1.75rem;
+  }
+}
+
+.plantel-page .plantel-banner-icon {
+  flex: 0 0 auto;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 64px;
+  height: 64px;
+  border-radius: 16px;
+  background: #FFFFFF;
+  color: var(--color-construction, #F47721);
+  border: 1px solid rgba(38, 61, 80, 0.12);
+  box-shadow: 0 10px 24px -12px rgba(38, 61, 80, 0.35);
+  transition: background-color 0.3s ease, color 0.3s ease, border-color 0.3s ease;
+}
+
+@media (min-width: 640px) {
+  .plantel-page .plantel-banner-icon {
+    display: flex;
+  }
+  .plantel-page .plantel-banner-content {
+    padding-left: 1.75rem;
+    border-left: 2px solid var(--color-construction, #F47721);
+  }
+}
+
+.plantel-page .plantel-banner:hover .plantel-banner-icon {
+  background: var(--color-construction, #F47721);
+  border-color: var(--color-construction, #F47721);
+  color: #FFFFFF;
+}
+
+.plantel-page .plantel-banner-media {
+  position: relative;
+  flex: 0 0 auto;
+  height: 160px;
+}
+
+@media (min-width: 768px) {
+  .plantel-page .plantel-banner {
+    flex-direction: row;
+    min-height: 210px;
+  }
+
+  .plantel-page .plantel-banner--reverse .plantel-banner-media {
+    order: -1;
+  }
+
+  .plantel-page .plantel-banner-media {
+    flex: 0 0 40%;
+    height: auto;
+    align-self: stretch;
+  }
+
+  .plantel-page .plantel-banner-media img {
+    position: absolute;
+    inset: 0;
+  }
+}
+
+.plantel-page .plantel-access-card {
+  background:
+    radial-gradient(circle at 0% 100%, rgba(244, 119, 33, 0.28), transparent 50%),
+    linear-gradient(rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    linear-gradient(90deg, rgba(255, 255, 255, 0.05) 1px, transparent 1px) 0 0 / 28px 28px,
+    var(--color-steel, #263D50);
+  border: 1px solid var(--color-steel, #263D50);
+  box-shadow: 0 18px 40px -18px rgba(38, 61, 80, 0.55);
+}
+
+.plantel-page .plantel-access-card .plantel-banner-icon {
+  background: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: none;
+}
+
+@media (min-width: 1024px) {
+  .plantel-page .plantel-shape-trapezoid {
+    clip-path: polygon(16% 0%, 100% 0%, 100% 100%, 0% 100%);
+  }
+
+  .plantel-page .plantel-shape-bevel {
+    clip-path: polygon(0% 0%, 84% 0%, 100% 28%, 100% 100%, 0% 100%);
+  }
+}
+
+.plantel-page .plantel-final-card {
+  background:
+    radial-gradient(circle at 100% 0%, rgba(244, 119, 33, 0.10), transparent 50%),
+    #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.18);
+  box-shadow: 0 12px 32px -16px rgba(38, 61, 80, 0.28);
+}
+
+/* ==========================================================================
+   RESPONSIVO (< 1024px) — Estilo equivalente a Consorcios & Home
+   ========================================================================== */
+
+/* ---------- Cómo Funciona móvil (.paso-m) ---------- */
+.plantel-page #como-funciona .paso-tab {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.22);
+  color: var(--color-steel, #263D50);
+  transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+}
+
+.plantel-page #como-funciona .paso-tab.is-active {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+  color: #FFFFFF !important;
+}
+
+.plantel-page #como-funciona .paso-panel {
+  --paso-bg: #FFFFFF;
+  --paso-line: rgba(38, 61, 80, 0.2);
+  background-color: var(--paso-bg);
+  border: 1px solid var(--paso-line);
+}
+
+.plantel-page #como-funciona .paso-beak {
+  position: absolute;
+  top: -6px;
+  left: var(--beak-x, 28px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--paso-bg);
+  border-top: 1px solid var(--paso-line);
+  border-left: 1px solid var(--paso-line);
+  transform: rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.plantel-page #como-funciona .paso-m.is-ready .paso-beak {
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plantel-page #como-funciona .paso-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(38, 61, 80, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.plantel-page #como-funciona .paso-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-construction, #F47721);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.plantel-page #como-funciona .paso-bar > span.is-run {
+  animation: plantel-fill var(--paso-ms, 5000ms) linear forwards;
+}
+
+.plantel-page #como-funciona .paso-m.is-paused .paso-bar > span {
+  animation-play-state: paused;
+}
+
+.plantel-page #como-funciona .paso-stack {
+  display: grid;
+}
+
+.plantel-page #como-funciona .paso-body {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.plantel-page #como-funciona .paso-body.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: plantel-in-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.plantel-page #como-funciona .paso-m[data-dir="prev"] .paso-body.is-active {
+  animation-name: plantel-in-prev;
+}
+
+.plantel-page #como-funciona .paso-nav {
+  display: flex;
+  gap: 10px;
+  margin-top: 1.25rem;
+}
+
+.plantel-page #como-funciona .paso-nav-btn,
+.plantel-page #faq .faq-nav-btn {
+  flex: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 38px;
+  padding: 8px 12px;
+  font-size: 0.8125rem;
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--color-steel, #263D50);
+  background: #FFFFFF;
+  border: 1px solid var(--color-steel, #263D50);
+  cursor: pointer;
+  transition: border-color 0.25s ease, color 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.plantel-page #como-funciona .paso-nav-next,
+.plantel-page #faq .faq-nav-next {
+  color: #FFFFFF;
+  background-color: var(--color-steel, #263D50);
+  border-bottom: 3px solid var(--color-construction, #F47721);
+}
+
+/* ---------- Seguridad móvil (.pilar-m) ---------- */
+.plantel-page #seguridad .pilar-tab {
+  background-color: #FFFFFF;
+  border: 1px solid rgba(38, 61, 80, 0.22);
+  transition: background-color 0.25s ease, border-color 0.25s ease;
+}
+
+.plantel-page #seguridad .pilar-tab.is-active {
+  background-color: var(--color-steel, #263D50) !important;
+  border-color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #seguridad .pilar-tab.is-active .icon-box {
+  background-color: #FFFFFF !important;
+  border-color: #FFFFFF !important;
+}
+
+.plantel-page #seguridad .pilar-tab.is-active .icon-box svg {
+  color: var(--color-steel, #263D50) !important;
+}
+
+.plantel-page #seguridad .pilar-panel {
+  --pilar-bg: #FFFFFF;
+  --pilar-line: rgba(38, 61, 80, 0.2);
+  background-color: var(--pilar-bg);
+  border: 1px solid var(--pilar-line);
+}
+
+.plantel-page #seguridad .pilar-beak {
+  position: absolute;
+  top: -6px;
+  left: var(--beak-x, 28px);
+  width: 10px;
+  height: 10px;
+  margin-left: -5px;
+  background: var(--pilar-bg);
+  border-top: 1px solid var(--pilar-line);
+  border-left: 1px solid var(--pilar-line);
+  transform: rotate(45deg);
+  z-index: 1;
+  pointer-events: none;
+}
+
+.plantel-page #seguridad .pilar-m.is-ready .pilar-beak {
+  transition: left 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.plantel-page #seguridad .pilar-bar {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: rgba(38, 61, 80, 0.08);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.plantel-page #seguridad .pilar-bar > span {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--color-construction, #F47721);
+  transform: scaleX(0);
+  transform-origin: left center;
+}
+
+.plantel-page #seguridad .pilar-bar > span.is-run {
+  animation: plantel-fill var(--pilar-ms, 4500ms) linear forwards;
+}
+
+.plantel-page #seguridad .pilar-m.is-paused .pilar-bar > span {
+  animation-play-state: paused;
+}
+
+.plantel-page #seguridad .pilar-stack {
+  display: grid;
+}
+
+.plantel-page #seguridad .pilar-body {
+  grid-area: 1 / 1;
+  opacity: 0;
+  visibility: hidden;
+  transition: opacity 0.25s ease, visibility 0s linear 0.25s;
+}
+
+.plantel-page #seguridad .pilar-body.is-active {
+  opacity: 1;
+  visibility: visible;
+  transition-delay: 0s;
+  animation: plantel-in-next 0.38s cubic-bezier(0.2, 0.8, 0.2, 1) both;
+}
+
+.plantel-page #seguridad .pilar-m[data-dir="prev"] .pilar-body.is-active {
+  animation-name: plantel-in-prev;
+}
+
+@keyframes plantel-fill {
+  to { transform: scaleX(1); }
+}
+
+@keyframes plantel-in-next {
+  from { opacity: 0; transform: translateX(18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+@keyframes plantel-in-prev {
+  from { opacity: 0; transform: translateX(-18px); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ---------- FAQ y Carrusel Controls base (ocultar en escritorio) ---------- */
+.plantel-page #faq .faq-count,
+.plantel-page #faq .faq-pager-nav,
+.plantel-page #faq .faq-dots,
+.plantel-page .cd-controls {
+  display: none;
+}
+
+@media (max-width: 1023.98px) {
+  /* --- FAQ tarjeta paso a paso en móvil/tablet --- */
+  .plantel-page #faq .faq-col-list {
+    width: 100%;
+    max-width: 480px;
+    margin-inline: auto;
+  }
+
+  .plantel-page #faq #faq-list {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .plantel-page #faq .faq-item {
+    display: flex;
+    flex-direction: column;
+    grid-area: 1 / 1;
+    border-top: 3px solid var(--color-construction, #F47721);
+  }
+
+  .plantel-page #faq .faq-item:not(.is-current) {
+    visibility: hidden;
+    pointer-events: none;
+  }
+
+  .plantel-page #faq .faq-item.is-current {
+    animation: plantel-in-next 0.35s ease both;
+  }
+
+  .plantel-page #faq .faq-item::before,
+  .plantel-page #faq .faq-item .blueprint-corner,
+  .plantel-page #faq .faq-chevron-box {
+    display: none;
+  }
+
+  .plantel-page #faq .faq-toggle {
+    cursor: default;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    flex-wrap: nowrap;
+    gap: 0.75rem;
+    padding: 1rem 4.75rem 0.5rem 1.25rem;
+    text-align: left;
+  }
+
+  .plantel-page #faq .faq-q {
+    flex: 1 1 auto;
+    text-align: left;
+  }
+
+  .plantel-page #faq .faq-count {
+    display: block;
+    position: absolute;
+    top: 1.05rem;
+    right: 1.25rem;
+    font-family: var(--font-heading, inherit);
+    font-size: 0.6875rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    color: #B84E08;
+  }
+
+  .plantel-page #faq .faq-answer-inner p {
+    padding: 0.25rem 1.25rem 1.25rem;
+    text-align: left;
+  }
+
+  .plantel-page #faq .faq-pager-nav {
+    display: flex;
+    gap: 10px;
+    padding: 0;
+    margin-top: 1rem;
+  }
+
+  .plantel-page #faq .faq-dots {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 4px;
+    margin-top: 0.5rem;
+  }
+
+  .plantel-page #faq .faq-dot {
+    width: 24px;
+    height: 24px;
+    display: grid;
+    place-items: center;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .plantel-page #faq .faq-dot::before {
+    content: "";
+    width: 8px;
+    height: 8px;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .plantel-page #faq .faq-dot.is-active {
+    width: 28px;
+    background: transparent;
+  }
+
+  .plantel-page #faq .faq-dot.is-active::before {
+    width: 22px;
+    background: var(--color-construction, #F47721);
+  }
+
+  /* --- Banners (#solicitar-acceso y #cta-final) verticales en móvil --- */
+  .plantel-page .plantel-banner {
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .plantel-page .plantel-banner-media {
+    order: -1;
+    flex: 0 0 auto;
+    align-self: stretch;
+    height: clamp(140px, 30vw, 200px);
+    clip-path: none;
+    border-radius: 0;
+    border-left: 0;
+  }
+
+  .plantel-page .plantel-banner-media img {
+    position: static;
+    object-position: center;
+  }
+
+  .plantel-page .plantel-banner-body {
+    align-items: flex-start;
+    padding: 1.25rem;
+  }
+
+  .plantel-page .plantel-banner-content {
+    padding-left: 0;
+    border-left: 0;
+  }
+
+  /* --- Carrusel automático en capas (< 1024px): Rutas y Ecosistema --- */
+  .plantel-page .cd-viewport {
+    max-width: 36rem;
+    margin-inline: auto;
+  }
+
+  .plantel-page .cd-viewport.is-carousel {
+    overflow: clip;
+    padding: 0.25rem 0 1.25rem;
+    touch-action: pan-y pinch-zoom;
+  }
+
+  .plantel-page .is-carousel .cd-track {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+
+  .plantel-page .is-carousel .plantel-banner,
+  .plantel-page .is-carousel .plantel-carousel-item {
+    grid-area: 1 / 1;
+    justify-self: center;
+    width: 86%;
+    min-width: 0;
+    transition: transform 0.6s ease, opacity 0.6s ease, filter 0.6s ease !important;
+    transition-delay: 0s !important;
+  }
+
+  .plantel-page .is-carousel .plantel-banner.is-active,
+  .plantel-page .is-carousel .plantel-carousel-item.is-active {
+    z-index: 3;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+
+  .plantel-page .is-carousel .plantel-banner.is-prev,
+  .plantel-page .is-carousel .plantel-banner.is-next,
+  .plantel-page .is-carousel .plantel-carousel-item.is-prev,
+  .plantel-page .is-carousel .plantel-carousel-item.is-next {
+    z-index: 1;
+    opacity: 1 !important;
+    filter: brightness(0.9);
+    cursor: pointer;
+  }
+
+  .plantel-page .is-carousel .plantel-banner.is-prev,
+  .plantel-page .is-carousel .plantel-carousel-item.is-prev {
+    transform: translateX(-13%) scale(0.86) !important;
+  }
+
+  .plantel-page .is-carousel .plantel-banner.is-next,
+  .plantel-page .is-carousel .plantel-carousel-item.is-next {
+    transform: translateX(13%) scale(0.86) !important;
+  }
+
+  .plantel-page .is-carousel .plantel-carousel-item:not(.is-active):not(.is-prev):not(.is-next) {
+    z-index: 0;
+    opacity: 0 !important;
+    pointer-events: none;
+    transform: scale(0.8) !important;
+  }
+
+  .plantel-page .cd-controls {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .plantel-page .cd-controls button {
+    display: grid;
+    place-items: center;
+    min-width: 2rem;
+    height: 2.5rem;
+    cursor: pointer;
+  }
+
+  .plantel-page .cd-controls .cd-arrow {
+    width: 1.5rem;
+    height: 1.5rem;
+    margin-inline: 0.5rem;
+    border: 1px solid rgba(38, 61, 80, 0.22);
+    border-radius: 9999px;
+    background: #FFFFFF;
+    color: var(--color-steel, #263D50);
+  }
+
+  .plantel-page .cd-arrow::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-top: 2px solid currentColor;
+    border-right: 2px solid currentColor;
+  }
+
+  .plantel-page .cd-arrow--prev::before {
+    transform: translateX(2px) rotate(-135deg);
+  }
+
+  .plantel-page .cd-arrow--next::before {
+    transform: translateX(-2px) rotate(45deg);
+  }
+
+  .plantel-page .cd-dot::before {
+    content: "";
+    width: 0.5rem;
+    height: 0.5rem;
+    border-radius: 9999px;
+    background: rgba(38, 61, 80, 0.25);
+    transition: width 0.3s ease, background-color 0.3s ease;
+  }
+
+  .plantel-page .cd-dot[aria-current="true"]::before {
+    width: 1.5rem;
+    background: var(--color-construction, #F47721);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .plantel-page #como-funciona .paso-bar,
+  .plantel-page #seguridad .pilar-bar {
+    display: none;
+  }
+
+  .plantel-page #como-funciona .paso-body.is-active,
+  .plantel-page #seguridad .pilar-body.is-active,
+  .plantel-page .is-carousel .plantel-banner,
+  .plantel-page .is-carousel .plantel-carousel-item {
+    animation: none !important;
+    transition: none !important;
+  }
 }

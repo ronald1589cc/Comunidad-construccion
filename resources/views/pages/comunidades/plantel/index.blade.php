@@ -7,10 +7,11 @@
 @endsection
 
 @section('content')
+<div class="plantel-page">
     <!-- 1. Hero -->
     @include('pages.comunidades.plantel.sections.hero')
 
-    <!-- 2. Métricas de Actividad -->
+    <!-- 2. Resultados / Métricas de Actividad -->
     @include('pages.comunidades.plantel.sections.metricas')
 
     <!-- 3. Rutas de Participación -->
@@ -42,9 +43,7 @@
 
     <!-- 12. CTA Final -->
     @include('pages.comunidades.plantel.sections.cta-final')
-
-    <!-- Barra Móvil Fija -->
-    @include('pages.comunidades.plantel.sections.mobile-bar')
+</div>
 @endsection
 
 @section('footer')
