@@ -23,7 +23,7 @@
 
                     <p id="intent-selected-display" class="text-xs md:text-sm text-construction font-semibold mb-4 hidden"></p>
 
-                    <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="lg" data-template-id="form-access-btn" data-cta-location="form">
+                    <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="lg" data-template-id="form-access-btn" data-cta-location="form">
                         Acceder gratis
                     </x-button>
                 </div>

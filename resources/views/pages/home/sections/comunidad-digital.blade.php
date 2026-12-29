@@ -70,7 +70,7 @@
                         Revisaremos tu identidad y relación profesional o empresarial antes de otorgar acceso.
                     </p>
 
-                    <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="md">
+                    <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="md">
                         Acceder gratis
                     </x-button>
                 </div>
@@ -97,7 +97,7 @@
                         Accede a una red verificada de empresas y profesionales en arquitectura, ingeniería y construcción
                     </p>
 
-                    <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="md">
+                    <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="md">
                         Acceder gratis
                     </x-button>
                 </div>

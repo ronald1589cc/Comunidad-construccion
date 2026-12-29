@@ -12,14 +12,9 @@
                 <span class="block text-construction">Tres comunidades</span>
                 <span class="block">especializadas.</span>
             </h2>
-            <p class="hidden md:block text-lg text-carbon/80 font-sans max-w-md mx-auto mb-8">
-                Selecciona la comunidad que corresponde a tu necesidad o perfil.
+            <p class="hidden md:block text-sm md:text-base text-carbon/80 font-sans max-w-md mx-auto leading-relaxed">
+                Selecciona la comunidad que corresponde a tu necesidad o perfil profesional. Conecta directamente con constructoras, consultoras, especialistas técnicos y proveedores verificados en todo el Perú.
             </p>
-            <div class="flex justify-center">
-                <x-button href="#comunidades-grid">
-                    Explorar comunidades
-                </x-button>
-            </div>
         </div>
 
         <div class="min-w-0 lg:order-1">
@@ -60,7 +55,7 @@
                                 Encuentra contratistas ejecutores, consultoras, inversionistas y socios estratégicos para formar consorcios y participar en licitaciones públicas, privadas y proyectos de OxI.
                             </p>
                             <div class="card-action mt-auto">
-                                <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" fullWidth>
+                                <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" fullWidth>
                                     Solicitar acceso a Consorcios
                                 </x-button>
                             </div>
@@ -104,7 +99,7 @@
                                 Conecta contratistas, reclutadores, ingenieros, arquitectos y especialistas (titulados y colegiados) para completar planteles técnicos y acceder a oportunidades laborales.
                             </p>
                             <div class="card-action mt-auto">
-                                <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" fullWidth>
+                                <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" fullWidth>
                                     Solicitar acceso a Plantel Profesional
                                 </x-button>
                             </div>
@@ -146,7 +141,7 @@
                                 Conecta contratistas con proveedores de materiales y subcontratistas al instante para cotizar, abastecer y ejecutar proyectos de ingeniería y construcción.
                             </p>
                             <div class="card-action mt-auto">
-                                <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" fullWidth>
+                                <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" fullWidth>
                                     Solicitar acceso a Proveedores
                                 </x-button>
                             </div>

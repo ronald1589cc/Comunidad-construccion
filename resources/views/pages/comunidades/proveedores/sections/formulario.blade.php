@@ -1,27 +1,39 @@
-<section id="formulario" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="form-title">
-    <div class="max-w-3xl mx-auto">
-        <div class="cta-card slide-card-left p-8 md:p-14 text-center">
+<section id="formulario" class="w-full py-14 sm:py-16 md:py-24 px-4 sm:px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="form-title">
+    <div class="max-w-6xl mx-auto">
+        <div class="proveedores-access-card proveedores-banner slide-card-left">
             <span class="blueprint-corner" aria-hidden="true"></span>
 
-            <span class="inline-flex items-center px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5">
-                Solicitar acceso
-            </span>
+            <div class="proveedores-banner-body">
+                <div class="proveedores-banner-icon" aria-hidden="true">
+                    <i data-lucide="user-plus" class="w-7 h-7"></i>
+                </div>
 
-            <h2 id="form-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold mb-4 text-stell font-heading tracking-tight leading-tight max-w-2xl mx-auto">
-                Solicita acceso a la comunidad de Proveedores
-            </h2>
-            <p id="form-subtitle" class="text-sm md:text-base mb-8 max-w-xl mx-auto text-stell/80 font-sans leading-relaxed">
-                Revisaremos tu identidad y relación empresarial antes de otorgar acceso.
-            </p>
+                <div class="proveedores-banner-content">
+                    <span class="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-construction/50 bg-white/10 text-construction text-xs font-semibold tracking-wide mb-4">
+                        Solicitar acceso
+                    </span>
 
-            <div class="flex justify-center mb-6">
-                <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="xl" data-template-id="form-cta-primary">
-                    Acceder gratis
-                </x-button>
+                    <h2 id="form-title" class="text-xl sm:text-2xl md:text-3xl font-extrabold mb-3 text-white font-heading tracking-tight leading-tight max-w-lg">
+                        Solicita acceso a la comunidad de <span class="text-construction">Proveedores</span>
+                    </h2>
+
+                    <p id="form-subtitle" class="text-xs sm:text-sm mb-5 max-w-lg text-white/80 font-sans leading-relaxed">
+                        Revisaremos tu identidad y relación empresarial antes de otorgar acceso.
+                    </p>
+
+                    <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="lg" data-template-id="form-cta-primary">
+                        Acceder gratis
+                    </x-button>
+                </div>
             </div>
 
-            <!-- Formulario interactivo opcional / embebido -->
-            <form id="access-form" class="space-y-6 hidden text-left mt-8 pt-8 border-t border-white/10" novalidate="">
+            <div class="proveedores-banner-media proveedores-img-slot proveedores-shape-trapezoid" aria-hidden="true">
+                <img src="{{ asset('img/home/comunidad-ia-2.webp') }}" alt="Solicita acceso a Proveedores" loading="lazy">
+            </div>
+        </div>
+
+        <!-- Formulario interactivo opcional / embebido -->
+        <form id="access-form" class="cta-card p-6 md:p-10 space-y-6 hidden text-left mt-6" novalidate="">
                 <!-- Honeypot -->
                 <div style="position:absolute;left:-9999px" aria-hidden="true">
                     <input type="text" name="website_url" tabindex="-1" autocomplete="off" id="hp-field">
@@ -198,10 +210,9 @@
 
             <div id="form-error" role="alert" aria-live="assertive" class="hidden text-center py-4">
                 <p class="text-red-400 text-sm mb-3">No pudimos guardar tu solicitud. Puedes enviarnos tus datos por WhatsApp.</p>
-                <x-button id="form-whatsapp-fallback" href="https://wa.me/51935447658" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-500 text-steel">
+                <x-button id="form-whatsapp-fallback" href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" class="bg-green-600 hover:bg-green-500 text-steel">
                     Enviar datos por WhatsApp
                 </x-button>
             </div>
-        </div>
     </div>
 </section>

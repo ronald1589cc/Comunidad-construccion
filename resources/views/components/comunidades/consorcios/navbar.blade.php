@@ -42,7 +42,7 @@
 
         <!-- Botón CTA & Menú Mobile Trigger -->
         <div class="flex items-center gap-3">
-            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="sm" class="hidden md:inline-flex md:px-5 md:text-sm shrink-0">
+            <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="sm" class="hidden md:inline-flex md:px-5 md:text-sm shrink-0">
                 Acceder gratis
             </x-button>
 
@@ -78,7 +78,7 @@
             <a href="#seguridad" class="block w-full text-left text-sm text-steel hover:text-construction transition py-2 font-medium">Seguridad</a>
             <a href="#faq" class="block w-full text-left text-sm text-steel hover:text-construction transition py-2 font-medium">FAQ</a>
 
-            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" fullWidth size="sm" class="mt-4">
+            <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" fullWidth size="sm" class="mt-4">
                 Acceder gratis
             </x-button>
         </div>

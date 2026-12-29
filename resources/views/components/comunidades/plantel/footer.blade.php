@@ -16,16 +16,13 @@
                 <p class="text-sm mb-5 text-concrete/80">Conectamos empresas y profesionales del sector ingeniería y construcción.</p>
                 <p class="footer-title font-semibold text-sm mb-2 uppercase tracking-wider text-white">Redes y Soluciones</p>
                 <div class="footer-socials">
-                    <a href="https://www.linkedin.com/company/construction-ai-community/" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="LinkedIn">
+                    <a href="" class="footer-social" aria-label="LinkedIn">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9.75h4V21H3zM9.5 9.75h3.8v1.6h.05c.53-1 1.82-2 3.75-2 4 0 4.75 2.6 4.75 6V21h-4v-5c0-1.2 0-2.75-1.7-2.75s-1.95 1.3-1.95 2.65V21h-4z"/></svg>
                     </a>
-                    <a href="https://substack.com/@robertochavezporras" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="Blog">
-                        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6 3h12v18l-6-4-6 4z"/></svg>
-                    </a>
-                    <a href="mailto:comunidad@bancodelaconstruccion.com" class="footer-social" aria-label="Correo">
+                    <a href="" class="footer-social" aria-label="Correo">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M3 5h18a1 1 0 0 1 1 1v12a1 1 0 0 1-1 1H3a1 1 0 0 1-1-1V6a1 1 0 0 1 1-1zm9 7.2L4.5 7v1.4L12 13.6l7.5-5.2V7z"/></svg>
                     </a>
-                    <a href="https://wa.me/51935447658" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="WhatsApp">
+                    <a href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" class="footer-social" aria-label="WhatsApp">
                         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5.05-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.15l-.3-.18-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.25-.12-1.45-.72-1.68-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.16-.28.18-.53.06a6.7 6.7 0 0 1-3.3-2.9c-.25-.43.25-.4.72-1.33.08-.16.04-.3-.02-.42-.06-.12-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47c-.16 0-.43.06-.65.3-.22.25-.86.84-.86 2.05s.88 2.38 1 2.55c.12.16 1.73 2.64 4.2 3.7 1.5.65 2.1.7 2.85.59.46-.07 1.45-.6 1.65-1.17.2-.57.2-1.06.14-1.17-.06-.1-.22-.16-.47-.28z"/></svg>
                     </a>
                 </div>
@@ -37,9 +34,8 @@
                 <button type="button" class="footer-title footer-toggle font-semibold text-sm uppercase tracking-wider text-white" aria-expanded="false" aria-controls="footer-panel-contacto">Contacto</button>
                 <div class="footer-panel" id="footer-panel-contacto">
                     <ul class="footer-list text-sm">
-                        <li><a href="mailto:comunidad@bancodelaconstruccion.com" class="footer-link text-concrete/90 break-all">comunidad@bancodelaconstruccion.com</a></li>
-                        <li><a href="https://wa.me/51935447658" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">+51 935 447 658</a></li>
-                        <li><a href="https://www.linkedin.com/in/robertochavezporras/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">Roberto Chávez</a></li>
+                        <li><a href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">WhatsApp</a></li>
+                        <li><span class="text-concrete/90">José Antonio Ruiz</span></li>
                     </ul>
                 </div>
             </div>
@@ -53,7 +49,7 @@
                         <li><a href="{{ route('comunidades.consorcios') }}" class="footer-link text-concrete/90">Consorcios para Licitaciones &amp; OxI</a></li>
                         <li><span class="text-construction font-bold">✓ Plantel Profesional Técnico</span></li>
                         <li><a href="{{ route('comunidades.proveedores') }}" class="footer-link text-concrete/90">Proveedores: Materiales, Bienes y Servicios</a></li>
-                        <li><a href="https://bancodelaconstruccion.com/" target="_blank" rel="noopener noreferrer" class="footer-link text-concrete/90">Banco de la Construcción</a></li>
+                        <li><a href="" class="footer-link text-concrete/90">Banco de la Construcción</a></li>
                     </ul>
                 </div>
             </div>

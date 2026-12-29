@@ -45,44 +45,49 @@
     ];
 @endphp
 
-<section id="categorias" class="w-full py-20 md:py-24 px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="categorias-title">
-    <div class="max-w-5xl mx-auto">
-        <div class="text-center mb-12 md:mb-16 fade-up">
-            <span class="inline-flex items-center px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
+<section id="categorias" class="w-full py-14 sm:py-16 md:py-24 px-4 sm:px-6 border-t border-concrete blueprint-grid relative overflow-hidden" aria-labelledby="categorias-title">
+    <div class="max-w-6xl mx-auto">
+        <div class="text-center max-w-2xl mx-auto mb-10 md:mb-14 fade-up">
+            <span class="inline-flex items-center gap-2 px-4 py-1 rounded-full border border-construction text-construction text-xs md:text-sm font-semibold tracking-wide bg-white mb-5 shadow-2xs">
+                <i data-lucide="layers" class="w-4 h-4" aria-hidden="true"></i>
                 Categorías de Suministro
             </span>
-            <h2 id="categorias-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight">
-                Categorías de proveedores y subcontratos
+            <h2 id="categorias-title" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-steel font-heading tracking-tight leading-tight mb-3">
+                Categorías de <span class="text-construction">proveedores y subcontratos</span>
             </h2>
-            <p class="text-sm md:text-base text-carbon/80 font-sans max-w-2xl mx-auto mt-3 leading-relaxed">
+            <p class="text-sm md:text-base text-carbon/80 font-sans leading-relaxed">
                 Publica o responde requerimientos relacionados con materiales, servicios, equipos, transporte y partidas especializadas de construcción.
             </p>
         </div>
 
-        <div class="grid md:grid-cols-3 gap-6 mb-8">
-            @foreach ($categorias as $cat)
-                <div class="relative p-7 md:p-8 metric-card-interactive slide-card-left flex flex-col text-left">
-                    <span class="blueprint-corner" aria-hidden="true"></span>
-                    <span class="card-num text-xs md:text-sm font-bold font-stats tracking-wider mb-2">{{ $cat['num'] }}</span>
+        <div class="cd-viewport mb-8">
+            <div class="cd-track grid grid-cols-1 lg:grid-cols-3 gap-5 lg:gap-6">
+                @foreach ($categorias as $cat)
+                    <div class="proveedores-carousel-item proveedores-editorial-card relative p-5 sm:p-6 md:p-8 metric-card-interactive slide-card-left flex flex-col text-left">
+                        <span class="blueprint-corner" aria-hidden="true"></span>
 
-                    <div class="icon-box w-12 h-12 rounded-xl bg-construction/15 border border-construction/30 flex items-center justify-center mb-5 shrink-0">
-                        <i data-lucide="{{ $cat['icon'] }}" class="w-6 h-6 text-construction"></i>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="icon-box w-11 h-11 rounded-xl bg-construction/15 border border-construction/30 flex items-center justify-center shrink-0">
+                                <i data-lucide="{{ $cat['icon'] }}" class="w-5 h-5 text-construction" aria-hidden="true"></i>
+                            </div>
+                            <span class="card-num text-sm font-bold font-stats tracking-wider">{{ $cat['num'] }}</span>
+                        </div>
+
+                        <h3 class="font-heading font-bold text-lg text-steel mb-4 leading-tight">
+                            {{ $cat['title'] }}
+                        </h3>
+
+                        <ul class="space-y-2 list-none p-0 m-0 flex-1 pt-4 border-t border-concrete/70">
+                            @foreach ($cat['items'] as $item)
+                                <li class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed flex items-start gap-2">
+                                    <span class="text-construction font-bold leading-tight select-none">•</span>
+                                    <span>{{ $item }}</span>
+                                </li>
+                            @endforeach
+                        </ul>
                     </div>
-
-                    <h3 class="font-heading font-bold text-lg text-steel mb-4 leading-tight">
-                        {{ $cat['title'] }}
-                    </h3>
-
-                    <ul class="space-y-2 list-none p-0 m-0 flex-1">
-                        @foreach ($cat['items'] as $item)
-                            <li class="text-xs sm:text-sm text-carbon/80 font-sans leading-relaxed flex items-start gap-2">
-                                <span class="text-construction font-bold leading-tight select-none">•</span>
-                                <span>{{ $item }}</span>
-                            </li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endforeach
+                @endforeach
+            </div>
         </div>
 
         <p class="text-xs text-center text-carbon/60 font-sans max-w-2xl mx-auto">

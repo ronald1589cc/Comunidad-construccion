@@ -24,8 +24,8 @@
             'title' => 'Banco de la Construcción',
             'desc'  => 'Prepara presupuestos, APUs y cotizaciones de forma más rápida.',
             'cta'   => 'Visitar plataforma',
-            'href'  => 'https://bancodelaconstruccion.com/',
-            'ext'   => true,
+            'href'  => '',
+            'ext'   => false,
         ],
     ];
 @endphp

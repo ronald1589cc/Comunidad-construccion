@@ -43,7 +43,7 @@
                     <h3 class="font-bold text-lg md:text-xl font-heading mb-3 text-steel">Política de privacidad</h3>
                     <p class="text-sm text-carbon/80 font-sans wrap-break-word leading-relaxed">
                         Usamos los datos enviados únicamente para evaluar solicitudes, comunicarnos con los postulantes y administrar la comunidad. No vendemos información personal. Puedes solicitar acceso, rectificación o eliminación escribiendo a
-                        <a class="underline text-steel transition-colors break-all" href="mailto:comunidad@bancodelaconstruccion.com">comunidad@bancodelaconstruccion.com</a>.
+                        <a class="underline text-steel transition-colors break-all" href="">comunidad@bancodelaconstruccion.com</a>.
                     </p>
                 </div>
             </article>

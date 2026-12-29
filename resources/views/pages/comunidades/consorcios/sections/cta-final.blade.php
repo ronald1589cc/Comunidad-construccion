@@ -36,7 +36,7 @@
 
                     <p id="intent-selected-display" class="text-xs md:text-sm text-construction font-semibold mb-4 hidden"></p>
 
-                    <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="md" data-template-id="form-cta" data-cta-location="form">
+                    <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="md" data-template-id="form-cta" data-cta-location="form">
                         Acceder gratis
                     </x-button>
                 </div>
@@ -72,7 +72,7 @@
                     </p>
 
                     <div class="flex flex-wrap items-center gap-4">
-                        <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="md" data-template-id="final-cta-btn" data-cta-location="final">
+                        <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="md" data-template-id="final-cta-btn" data-cta-location="final">
                             Acceder gratis
                         </x-button>
 
@@ -102,7 +102,7 @@
                         Además de conectar con aliados, estamos desarrollando herramientas para ayudar a empresas a preparar presupuestos, APUs y cotizaciones de forma más rápida y económica.
                     </p>
 
-                    <x-button href="https://bancodelaconstruccion.com/" target="_blank" rel="noopener noreferrer" variant="secondary" size="md" data-template-id="bank-cta" id="bank-cta-link">
+                    <x-button href="" variant="secondary" size="md" data-template-id="bank-cta" id="bank-cta-link">
                         Conocer Banco de la Construcción &rarr;
                     </x-button>
                 </div>

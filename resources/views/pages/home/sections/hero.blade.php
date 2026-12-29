@@ -67,10 +67,10 @@
                         </p>
 
                         <div class="hs-btns"><div class="hs-mv hs-btns-in">
-                            <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="xl">
+                            <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="xl" class="hs-access-btn" data-tooltip="Únete ya a nuestra IBComunidad CONSTRUCCIÓN Perú, es totalmente GRATIS, donde encontrarás muchas oportunidades.">
                                 Acceder gratis
                             </x-button>
-                            <x-button href="https://chat.whatsapp.com/KNEJCZ3kjupHhvEIl6mK8z" target="_blank" rel="noopener noreferrer" variant="secondary" size="xl" class="bg-white/80 hover:!bg-steel">
+                            <x-button href="#comunidades" variant="secondary" size="xl" class="bg-white/80 hover:!bg-steel">
                                 Explorar comunidades
                             </x-button>
                         </div></div>

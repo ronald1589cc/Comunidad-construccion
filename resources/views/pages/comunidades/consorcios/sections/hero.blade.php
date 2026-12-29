@@ -24,10 +24,10 @@
             </p>
 
             <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 mb-4">
-                <x-button href="https://wa.link/swivav" target="_blank" rel="noopener noreferrer" size="xl" data-template-id="hero-cta" data-cta-location="hero" class="w-full sm:w-auto">
+                <x-button href="https://chat.whatsapp.com/EVJFNZq7CCyDy49xfEOVyS" target="_blank" rel="noopener noreferrer" size="xl" data-template-id="hero-cta" data-cta-location="hero" class="w-full sm:w-auto">
                     Acceder gratis
                 </x-button>
-                <x-button href="https://chat.whatsapp.com/Ec0dVd6iN0xBaHtn68Ugpr" target="_blank" rel="noopener noreferrer" variant="secondary" size="xl" data-template-id="hero-cta-secondary" class="w-full sm:w-auto bg-white/85 backdrop-blur-sm">
+                <x-button href="#rutas" variant="secondary" size="xl" data-template-id="hero-cta-secondary" class="w-full sm:w-auto bg-white/85 backdrop-blur-sm">
                     Explorar Comunidad
                 </x-button>
             </div>

@@ -99,6 +99,82 @@
 
 .hs .hs-btns-in > * { transition-property: color, background-color, border-color, box-shadow; }
 
+/* Tooltip exclusivo del botón Acceder gratis en Hero */
+.hs .hs-access-btn {
+  position: relative;
+}
+
+.hs .hs-access-btn::after {
+  content: attr(data-tooltip);
+  position: absolute;
+  right: calc(100% - 56px);
+  bottom: calc(100% + 14px);
+  transform: translateY(6px);
+  width: max-content;
+  max-width: min(420px, 85vw);
+  padding: 15px 20px;
+  border-radius: 10px;
+  background-color: var(--color-steel, #263D50);
+  border-bottom: 3px solid var(--color-construction, #F47721);
+  color: #FFFFFF;
+  font-size: 15.5px;
+  font-weight: 500;
+  line-height: 1.5;
+  text-align: left;
+  white-space: normal;
+  box-shadow: 0 14px 32px -8px rgba(38, 61, 80, 0.48);
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.hs .hs-access-btn::before {
+  content: "";
+  position: absolute;
+  left: 24px;
+  bottom: calc(100% + 7px);
+  transform: translateY(6px);
+  border-width: 7px 7px 0 7px;
+  border-style: solid;
+  border-color: var(--color-construction, #F47721) transparent transparent transparent;
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+  z-index: 20;
+  transition: opacity 0.2s ease, transform 0.2s ease, visibility 0s linear 0.2s;
+}
+
+.hs .hs-access-btn:hover::after,
+.hs .hs-access-btn:hover::before,
+.hs .hs-access-btn:focus-visible::after,
+.hs .hs-access-btn:focus-visible::before {
+  opacity: 1;
+  visibility: visible;
+  transform: translateY(0);
+  transition-delay: 0s;
+}
+
+@media (max-width: 991px) {
+  .hs .hs-access-btn::after {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%) translateY(6px);
+    text-align: center;
+  }
+  .hs .hs-access-btn::before {
+    left: 50%;
+    transform: translateX(-50%) translateY(6px);
+  }
+  .hs .hs-access-btn:hover::after,
+  .hs .hs-access-btn:hover::before,
+  .hs .hs-access-btn:focus-visible::after,
+  .hs .hs-access-btn:focus-visible::before {
+    transform: translateX(-50%) translateY(0);
+  }
+}
+
 /* ---------- Móvil / tablet ---------- */
 @media (max-width: 991px) {
   .hs { height: 100svh; min-height: 650px; }

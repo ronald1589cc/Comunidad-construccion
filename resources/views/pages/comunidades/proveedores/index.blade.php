@@ -7,6 +7,7 @@
 @endsection
 
 @section('content')
+<div class="proveedores-page">
     <!-- 1. Hero -->
     @include('pages.comunidades.proveedores.sections.hero')
 
@@ -51,9 +52,7 @@
 
     <!-- 15. Ecosistema de Soluciones -->
     @include('pages.comunidades.proveedores.sections.ecosistema')
-
-    <!-- Barra Móvil Fija -->
-    @include('pages.comunidades.proveedores.sections.mobile-bar')
+</div>
 @endsection
 
 @section('footer')
